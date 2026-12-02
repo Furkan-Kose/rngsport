@@ -5,6 +5,21 @@ import "./index.css";
 import "./i18n"; // dil ayarı, App'ten önce yüklenmeli
 import App from "./App.tsx";
 
+// Yeni bir deploy'dan sonra açık kalmış eski sekme, artık olmayan bir sayfa parçasını (lazy chunk)
+// isterse yükleme hata verir. Sayfayı bir kez yenileyip yeni sürümü alırız. Son yenilemenin zamanı
+// tutulur: 10 sn içinde tekrar hata olursa yenilenmez (parça gerçekten yoksa sonsuz döngü olmasın).
+window.addEventListener("vite:preloadError", (event) => {
+  try {
+    const last = Number(sessionStorage.getItem("chunk-reload-at") || 0);
+    if (Date.now() - last < 10_000) return;
+    sessionStorage.setItem("chunk-reload-at", String(Date.now()));
+  } catch {
+    return; // depolama kapalıysa yenileme döngüsü riskine girmeyiz
+  }
+  event.preventDefault();
+  window.location.reload();
+});
+
 const rootElement = document.getElementById("root")!;
 
 // Build'de üretilen hazır HTML (scripts/prerender.mjs) yalnızca arama motorları için:

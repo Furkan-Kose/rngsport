@@ -109,6 +109,29 @@ body[data-bottom-bar] .wp-float {
   -webkit-text-fill-color: transparent;
 }
 
+/* Ana sayfa H1 (Hero): yeşilden beyaza yavaşça, sürekli kayan gradient. Sitedeki "hareketli parıltı
+   yok" kuralının kullanıcı isteğiyle tek istisnası. Görsel 2 kat geniş ve tekrarlı; tam bir görsel
+   genişliği kayınca başa sarar, döngü dikişsiz. Hareketi azalt açıksa aşağıdaki genel kural
+   animasyonu bitirir, gradient sabit kalır. */
+.text-shimmer-brand {
+  background-image: linear-gradient(90deg, #34d399 0%, #a7f3d0 25%, #ffffff 50%, #a7f3d0 75%, #34d399 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: text-shimmer 6s linear infinite;
+}
+
+@keyframes text-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: -200% 50%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

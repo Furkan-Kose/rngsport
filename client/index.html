@@ -18,6 +18,23 @@
     <script>document.documentElement.classList.add("js")</script>
     <style>.js #root[data-prerendered]{visibility:hidden}</style>
 
+    <!-- Cloudflare Web Analytics (çerezsiz ziyaretçi istatistiği). Yalnızca canlı alan adında yüklenir
+         (yerel geliştirme / Netlify önizlemeleri sayılmasın). Panel, çekim listesi ve adresinde gizli
+         token olan sayfalarda (paylaşım linki, şifre sıfırlama, e-posta doğrulama, müşteri önizlemesi)
+         hiç yüklenmez. "spa": sayfa yenilemeden yapılan geçişler de sayılır. Token gizli değil. -->
+    <script>
+      (function () {
+        var p = location.pathname.replace(/^\/(en|ru)(?=\/|$)/, "");
+        if (location.hostname !== "rngsport.com") return;
+        if (/^\/(admin|paylasim|sifre-sifirla|eposta-dogrula|galerim\/onizleme)(\/|$)/.test(p)) return;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", '{"token": "2b162a3a60944c6ab9909da1abd5bf8b", "spa": true}');
+        document.head.appendChild(s);
+      })();
+    </script>
+
     <!-- Theme Color -->
     <meta name="theme-color" content="#10b981" />
     <meta name="msapplication-TileColor" content="#10b981" />

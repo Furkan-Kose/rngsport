@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Package,
   Newspaper,
+  ChartColumn,
   PanelLeftClose,
   PanelLeftOpen,
   Search,
@@ -60,7 +61,13 @@ const ADMIN_ONLY = [ROLES.ADMIN];
  * boş kalan grup çizilmez. Yeni sayfa eklerken yalnızca buraya (ve Router'a) eklenir.
  */
 const NAV_GROUPS: { title: string | null; items: NavItem[] }[] = [
-  { title: null, items: [{ name: "Ana Sayfa", path: "/admin", icon: LayoutDashboard, roles: ADMIN_ONLY }] },
+  {
+    title: null,
+    items: [
+      { name: "Ana Sayfa", path: "/admin", icon: LayoutDashboard, roles: ADMIN_ONLY },
+      { name: "Ziyaretçiler", path: "/admin/analytics", icon: ChartColumn, roles: ADMIN_ONLY },
+    ],
+  },
   {
     title: "Satış",
     items: [

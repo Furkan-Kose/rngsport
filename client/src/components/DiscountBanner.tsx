@@ -7,7 +7,13 @@ import Reveal from "./ui/Reveal";
 import { buttonClass } from "../lib/siteUi";
 import { useTournaments, type Tournament } from "../lib/tournaments";
 
-const PROMO_VIDEO = "/baby_games.mp4";
+// VP9 WebM (yaklasik yari boyut) once; oynatamayan tarayici orijinal MP4'u alir (bkz. Hero)
+const PROMO_SOURCES = (
+  <>
+    <source src="/baby_games.webm" type='video/webm; codecs="vp9, opus"' />
+    <source src="/baby_games.mp4" type="video/mp4" />
+  </>
+);
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
@@ -15,7 +21,7 @@ const DESKTOP_QUERY = "(min-width: 768px)";
 /**
  * Tanitim videosu yalnizca ekrandayken oynar.
  *
- * preload="none" + ilk gorunurlukte play(): 7 MB'lik dosya sayfa acilisinda
+ * preload="none" + ilk gorunurlukte play(): video dosyasi sayfa acilisinda
  * Hero videosuyla yarismaz. prefers-reduced-motion aciksa hic otomatik
  * oynatilmaz; kullanici kontrollerle kendisi baslatir.
  *
@@ -144,13 +150,14 @@ const CountdownBanner = ({ tournament }: { tournament: Tournament }) => {
         {!reduced && (
           <video
             ref={ambientRef}
-            src={PROMO_VIDEO}
             muted
             loop
             playsInline
             preload="none"
             className="w-full h-full object-cover scale-125 blur-3xl opacity-45 saturate-150"
-          />
+          >
+            {PROMO_SOURCES}
+          </video>
         )}
         <div className="absolute inset-0 bg-zinc-950/50" />
         <div className="absolute inset-0 bg-linear-to-r from-transparent via-zinc-950/40 to-zinc-950/85" />
@@ -172,14 +179,15 @@ const CountdownBanner = ({ tournament }: { tournament: Tournament }) => {
           >
             <video
               ref={videoRef}
-              src={PROMO_VIDEO}
               muted
               loop
               playsInline
               preload={reduced ? "metadata" : "none"}
               controls={reduced}
               className="w-full h-full object-cover"
-            />
+            >
+              {PROMO_SOURCES}
+            </video>
             {/* Hero ile ayni dil: mobilde duz karartma, md+ alttan hafif koyulasma */}
             <div className="absolute inset-0 bg-black/65 md:hidden pointer-events-none" />
             <div className="absolute inset-0 hidden md:block bg-linear-to-t from-black/45 via-black/5 to-black/20 pointer-events-none" />

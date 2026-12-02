@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import SectionHeader from "./ui/SectionHeader";
 import Reveal from "./ui/Reveal";
 import { STAGGER } from "../lib/motion";
-import { cardClass, cx } from "../lib/siteUi";
+import { cx } from "../lib/siteUi";
 
 interface Step {
   title: string;
@@ -40,20 +40,27 @@ const Process = () => {
           className="mb-16"
         />
 
-        {/* Geniş ekran: ortada çizgi, kartlar bir solda bir sağda */}
-        {/* Orta çizgi ::before ile: <ol> içinde yalnızca <li> olsun (erişilebilirlik) */}
-        <ol className="hidden md:block relative max-w-4xl mx-auto space-y-12 before:absolute before:left-1/2 before:top-0 before:bottom-0 before:-translate-x-1/2 before:w-px before:bg-zinc-800">
-
+        {/* Tek liste, iki görünüm (aynı başlıklar HTML'de iki kez geçmesin diye):
+            - telefon: solda numara + dikey bağlantı çizgisi, sağda metin
+            - md ve üstü: ortada çizgi (::before), numara ortada, kartlar bir solda bir sağda */}
+        <ol className="max-w-md mx-auto md:max-w-4xl md:relative md:space-y-12 md:before:absolute md:before:left-1/2 md:before:top-0 md:before:bottom-0 md:before:-translate-x-1/2 md:before:w-px md:before:bg-zinc-800">
           {steps.map((step, index) => {
             const isLeft = index % 2 === 0;
             return (
               <li key={index}>
-                <Reveal delay={index * STAGGER} className={cx("relative flex items-center", isLeft ? "justify-start" : "justify-end")}>
-                  <StepNumber n={step.number} className="absolute left-1/2 -translate-x-1/2 z-10 w-16 h-16 text-lg" />
+                <Reveal
+                  delay={index * STAGGER}
+                  className={cx("flex gap-4 md:relative md:items-center md:gap-0", isLeft ? "md:justify-start" : "md:justify-end")}
+                >
+                  <div className="flex flex-col items-center md:absolute md:left-1/2 md:-translate-x-1/2 md:z-10">
+                    <StepNumber n={step.number} className="w-12 h-12 text-sm md:w-16 md:h-16 md:text-lg" />
+                    {index < steps.length - 1 && <span aria-hidden className="w-px flex-1 my-2 bg-zinc-800 md:hidden" />}
+                  </div>
 
-                  <div className={cx("w-[calc(50%-3.5rem)]", isLeft ? "text-right" : "text-left")}>
-                    <div className={cx(cardClass, "p-5")}>
-                      <h3 className="text-lg font-bold text-zinc-100 mb-2">{step.title}</h3>
+                  <div className={cx("flex-1 pb-8 pt-1 md:flex-none md:p-0 md:w-[calc(50%-3.5rem)]", isLeft ? "md:text-right" : "md:text-left")}>
+                    {/* Kart çerçevesi yalnızca geniş ekranda (cardClass ile aynı değerler) */}
+                    <div className="md:bg-zinc-900/60 md:border md:border-zinc-800 md:rounded-2xl md:p-5">
+                      <h3 className="text-base md:text-lg font-bold text-zinc-100 mb-1.5 md:mb-2">{step.title}</h3>
                       <p className="text-zinc-400 text-sm leading-relaxed">{step.description}</p>
                     </div>
                   </div>
@@ -61,24 +68,6 @@ const Process = () => {
               </li>
             );
           })}
-        </ol>
-
-        {/* Telefon: alt alta */}
-        <ol className="md:hidden max-w-md mx-auto">
-          {steps.map((step, index) => (
-            <li key={index}>
-              <Reveal delay={index * STAGGER} className="flex gap-4">
-                <div className="flex flex-col items-center">
-                  <StepNumber n={step.number} className="w-12 h-12 text-sm" />
-                  {index < steps.length - 1 && <span aria-hidden className="w-px flex-1 my-2 bg-zinc-800" />}
-                </div>
-                <div className="flex-1 pb-8 pt-1">
-                  <h3 className="text-base font-bold text-zinc-100 mb-1.5">{step.title}</h3>
-                  <p className="text-zinc-400 text-sm leading-relaxed">{step.description}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
         </ol>
       </div>
     </section>

@@ -25,7 +25,6 @@ const DEFAULT_IMAGE = "/og-image.jpg";
 const SITE_URL = "https://rngsport.com";
 
 const OG_LOCALES: Record<Lang, string> = { tr: "tr_TR", en: "en_GB", ru: "ru_RU" };
-const LANGUAGE_NAMES: Record<Lang, string> = { tr: "Turkish", en: "English", ru: "Russian" };
 
 // React 19 <title>/<meta>/<link> etiketlerini kendisi <head>'e taşır.
 // (react-helmet-async React 19'da yalnızca başlığı yazıyordu.)
@@ -92,8 +91,8 @@ const SEO = ({
       {/* Additional SEO Tags */}
       {!noindex && <meta name="googlebot" content="index, follow" />}
       <meta name="author" content="RNG Sport" />
-      <meta name="language" content={LANGUAGE_NAMES[lang]} />
-      <meta name="revisit-after" content="7 days" />
+      {/* Dil <html lang> ve hreflang ile bildirilir; eski "language" / "revisit-after" meta'ları
+          arama motorlarınca kullanılmıyor ve SEO araçları lang="tr" ile "Turkish"i çelişki sayıyordu */}
 
       {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </>

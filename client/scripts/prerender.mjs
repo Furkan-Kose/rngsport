@@ -166,6 +166,9 @@ const renderPage = async (browser, origin, route, apiOrigin) => {
         'meta[name="author"], meta[name="language"], meta[name="revisit-after"], meta[name="referrer"], ' +
         'meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"], link[rel="alternate"]';
       document.head.querySelectorAll(seoTags).forEach((el) => el.setAttribute("data-pr", ""));
+      // Videolar hazır HTML'e girmez: gizli olsa da tarayıcı autoplay videoyu indirmeye başlıyordu
+      // (telefon, 1280 px'te çekilmiş masaüstü videosunu da indiriyordu). Arama motoruna değeri yok.
+      root.querySelectorAll("video, iframe").forEach((el) => el.remove());
       // Gövdede yalnızca #root ve betikler kalsın (portal ile eklenmiş katmanlar olmasın)
       [...document.body.children].forEach((el) => {
         if (el !== root && el.tagName !== "SCRIPT") el.remove();

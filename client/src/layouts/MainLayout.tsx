@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router";
 import { MotionConfig, motion } from "framer-motion";
 import Header from "../components/Header";
@@ -26,7 +27,11 @@ const MainLayout = () => {
           transition={{ duration: PAGE.duration, ease: "easeOut" }}
           className="grow relative"
         >
-          <Outlet />
+          {/* Sayfalar ayrı parçalar (Router.tsx lazy): parça inene kadar boş ama ekran yüksekliğinde
+              bir alan, böylece header yerinde kalır ve footer yukarı zıplamaz */}
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Outlet />
+          </Suspense>
         </motion.div>
         <Footer />
         <WpButton />

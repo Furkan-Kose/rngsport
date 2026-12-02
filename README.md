@@ -200,6 +200,7 @@ Fotoğraf/video paketlerinden **tamamen ayrı** bir mağaza. Sporcunun pozundan 
   - EN/RU çeviriler.
 - **Yarışmalar** (ana sayfa takvimi, rezervasyona açma) ve **Ödül törenleri** (tören oluşturma, sürükle-bırak toplu yükleme). Her ikisi de çeviri sekmeli.
 - **Blog:** Yazı ekleme ve düzenleme (paragraf, ara başlık, liste ve görsel blokları), yayına alma, sitedeki sırayı değiştirme.
+- **Ziyaretçiler:** Çerezsiz ziyaretçi istatistiği (Cloudflare Web Analytics): ziyaret ve sayfa görüntüleme, günlük grafik, en çok bakılan sayfalar, gelinen kaynaklar, ülke, cihaz ve dil.
 - **Kullanıcılar:**
   - Müşteri listesi ve müşteri detayı. Listede **son indirme** tarihi görünür; galerisi yüklenip hiç indirmeyenler hemen fark edilir.
   - Müşteriye özel galeri yükleme (fotoğraf ≤50 MB, video ≤1 GB, sayı sınırı yok, tarayıcıdan doğrudan R2'ye):

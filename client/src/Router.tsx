@@ -4,43 +4,46 @@ import { createBrowserRouter } from "react-router";
 import MainLayout from "./layouts/MainLayout";
 import LocaleRoot from "./layouts/LocaleRoot";
 import { DEFAULT_LANG, LANGUAGES, type Lang } from "./i18n";
-
-import HomePage from "./pages/HomePage";
-import AboutPage from "./pages/AboutPage";
-import ServicePage from "./pages/ServicePage";
-import BlogPage from "./pages/BlogPage";
-import BlogPostPage from "./pages/BlogPostPage";
-import GalleryPage from "./pages/GalleryPage";
-import PackagesPage from "./pages/PackagesPage";
-import ProductsPage from "./pages/ProductsPage";
-import ProductDetailPage from "./pages/ProductDetailPage";
-import ShopCheckoutPage from "./pages/ShopCheckoutPage";
-import ShopOrderPage from "./pages/ShopOrderPage";
 import LoginRequired from "./components/LoginRequired";
-import CartPage from "./pages/CartPage";
-import ReservationPage from "./pages/ReservationPage";
-import OrderSuccessPage from "./pages/OrderSuccessPage";
-import OrderFailedPage from "./pages/OrderFailedPage";
-import UserLoginPage from "./pages/auth/LoginPage";
-import RegisterPage from "./pages/auth/RegisterPage";
-import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
-import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
-import VerifyEmailPage from "./pages/auth/VerifyEmailPage";
-import ProfilePage from "./pages/ProfilePage";
-import MyGalleryPage from "./pages/MyGalleryPage";
-import AwardCeremoniesPage from "./pages/AwardCeremoniesPage";
-import AwardCeremonyDetailPage from "./pages/AwardCeremonyDetailPage";
-import SharedGalleryPage from "./pages/SharedGalleryPage";
-import CustomerGalleryPreviewPage from "./pages/CustomerGalleryPreviewPage";
-import NotFoundPage from "./pages/NotFoundPage";
-
+import ProtectedRoute from "./components/ProtectedRoute";
 import { SHOOTING_LIST_ROLES } from "./lib/roles";
 
-import ProtectedRoute from "./components/ProtectedRoute";
-import KvkkMetni from "./pages/legal/KvkkMetni";
-import MesafeliSatis from "./pages/legal/MesafeliSatis";
-import IadeKosullari from "./pages/legal/IadeKosullari";
-import GizlilikPolitikasi from "./pages/legal/GizlilikPolitikasi";
+// Müşteri sayfaları da ayrı parçalar (lazy): ana sayfaya giren ziyaretçi galeri, ödeme, profil,
+// blog kodunu indirmez. Ana sayfa ilk açılan sayfa olduğu için doğrudan pakette kalır.
+// Parça inerken MainLayout'taki Suspense header/footer'ı yerinde tutar; deploy sonrası eski
+// parça bulunamazsa main.tsx sayfayı bir kez yeniler (vite:preloadError).
+import HomePage from "./pages/HomePage";
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ServicePage = lazy(() => import("./pages/ServicePage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
+const GalleryPage = lazy(() => import("./pages/GalleryPage"));
+const PackagesPage = lazy(() => import("./pages/PackagesPage"));
+const ProductsPage = lazy(() => import("./pages/ProductsPage"));
+const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
+const ShopCheckoutPage = lazy(() => import("./pages/ShopCheckoutPage"));
+const ShopOrderPage = lazy(() => import("./pages/ShopOrderPage"));
+const CartPage = lazy(() => import("./pages/CartPage"));
+const ReservationPage = lazy(() => import("./pages/ReservationPage"));
+const OrderSuccessPage = lazy(() => import("./pages/OrderSuccessPage"));
+const OrderFailedPage = lazy(() => import("./pages/OrderFailedPage"));
+const UserLoginPage = lazy(() => import("./pages/auth/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
+const ForgotPasswordPage = lazy(() => import("./pages/auth/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("./pages/auth/ResetPasswordPage"));
+const VerifyEmailPage = lazy(() => import("./pages/auth/VerifyEmailPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const MyGalleryPage = lazy(() => import("./pages/MyGalleryPage"));
+const AwardCeremoniesPage = lazy(() => import("./pages/AwardCeremoniesPage"));
+const AwardCeremonyDetailPage = lazy(() => import("./pages/AwardCeremonyDetailPage"));
+const SharedGalleryPage = lazy(() => import("./pages/SharedGalleryPage"));
+const CustomerGalleryPreviewPage = lazy(() => import("./pages/CustomerGalleryPreviewPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+
+const KvkkMetni = lazy(() => import("./pages/legal/KvkkMetni"));
+const MesafeliSatis = lazy(() => import("./pages/legal/MesafeliSatis"));
+const IadeKosullari = lazy(() => import("./pages/legal/IadeKosullari"));
+const GizlilikPolitikasi = lazy(() => import("./pages/legal/GizlilikPolitikasi"));
 
 // Admin paneli ayrı parçalara bölünür (lazy): müşteriler admin kodunu indirmez.
 const AdminLayout = lazy(() => import("./layouts/AdminLayout"));
@@ -57,6 +60,7 @@ const TournamentsPage = lazy(() => import("./pages/admin/TournamentsPage"));
 const AdminAwardCeremoniesPage = lazy(() => import("./pages/admin/AwardCeremoniesPage"));
 const AwardCeremonyGalleryPage = lazy(() => import("./pages/admin/AwardCeremonyGalleryPage"));
 const BlogPostsPage = lazy(() => import("./pages/admin/BlogPostsPage"));
+const AnalyticsPage = lazy(() => import("./pages/admin/AnalyticsPage"));
 const BlogEditorPage = lazy(() => import("./pages/admin/BlogEditorPage"));
 const LoyaltyPage = lazy(() => import("./pages/admin/LoyaltyPage"));
 const ShopProductsPage = lazy(() => import("./pages/admin/ShopProductsPage"));
@@ -178,6 +182,10 @@ export const router = createBrowserRouter([
       {
         path: "/admin",
         element: <DashboardPage />,
+      },
+      {
+        path: "/admin/analytics",
+        element: <AnalyticsPage />,
       },
       {
         path: "/admin/orders",

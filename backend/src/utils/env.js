@@ -28,6 +28,8 @@ const FEATURES = {
     "IYZICO_BASE_URL",
   ],
   "Resend (e-posta)": ["RESEND_API_KEY", "MAIL_FROM"],
+  // Hesap kimliği R2_ACCOUNT_ID ile aynı (aynı Cloudflare hesabı); farklıysa CF_ACCOUNT_ID verilir
+  "Cloudflare Web Analytics (panel: Ziyaretçiler)": ["CF_ANALYTICS_API_TOKEN"],
 };
 
 export const missingVars = (names) => names.filter((name) => !env(name));
