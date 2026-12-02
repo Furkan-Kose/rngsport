@@ -161,7 +161,22 @@ const rangesFor = (days) => {
   return { from, to, prevFrom, prevTo };
 };
 
-const filterFor = (from, to) => ({ date_geq: day(from), date_leq: day(to), requestHost: SITE_HOST, bot: 0 });
+// Sayılmayan sayfalar. Betik bu adreslerde hiç yüklenmez (index.html), ama siteden panele tıklanınca
+// sayfa yenilenmediği için zaten yüklü betik saymaya devam ediyor ("spa"). Burada ayıklanır.
+// Dil önekli halleri de (/en/paylasim/...) kapsanır.
+const EXCLUDED_PATHS = ["/admin", "/paylasim", "/sifre-sifirla", "/eposta-dogrula", "/galerim/onizleme"].flatMap((p) => [
+  p,
+  `/en${p}`,
+  `/ru${p}`,
+]);
+
+const filterFor = (from, to) => ({
+  date_geq: day(from),
+  date_leq: day(to),
+  requestHost: SITE_HOST,
+  bot: 0,
+  AND: EXCLUDED_PATHS.flatMap((p) => [{ requestPath_neq: p }, { requestPath_notlike: `${p}/%` }]),
+});
 
 // "X'e göre grupla, aynı etiketleri topla, en büyükten sırala"
 const tally = (rows, keyOf, valueOf, limit) => {

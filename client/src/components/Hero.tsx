@@ -133,13 +133,11 @@ const Hero = () => {
           yazı ve animasyon onu ~1 sn geciktiriyordu (Lighthouse LCP) */}
       <div className="container mx-auto px-6 md:px-4 relative z-10 pt-20">
         <div className="max-w-4xl text-center md:text-left">
-          {/* H1 = sitenin ne yaptığı (arama motorları için en önemli başlık). Yeşilden beyaza yavaşça kayan
-              yazı (index.css .text-shimmer-brand) + masaüstünde önünde kısa yeşil çizgi; rozet / büyük harf yok. */}
-          <h1 className="flex items-center justify-center md:justify-start gap-2.5 md:gap-3 text-sm md:text-xl font-semibold text-emerald-400 mb-3 md:mb-4">
-            {/* Çizgi yalnızca sola hizalı masaüstünde; telefonda yazı ortalı ve (EN/RU) iki satıra
-                düşebildiği için önünde çizgi dengesiz duruyordu */}
-            <span aria-hidden className="hidden md:block w-8 h-0.5 rounded-full bg-current shrink-0" />
-            <span className="text-balance text-shimmer-brand">{t("home.hero.heading")}</span>
+          {/* H1 = sitenin ne yaptığı (arama motorları için en önemli başlık): sloganın üstünde küçük,
+              saydam yeşil zeminli rozet. Büyük harf / harf aralığı bilerek yok: telefonda iki satıra
+              bölünüp rozeti bozuyordu; normal yazımla TR/EN/RU tek satıra sığar. */}
+          <h1 className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 sm:px-3.5 text-xs sm:text-sm font-medium text-emerald-300 backdrop-blur-sm mb-4 md:mb-5">
+            {t("home.hero.heading")}
           </h1>
           {/* Slogan görünüşte aynı; bir bölüm başlığı olmadığı için başlık etiketi değil */}
           <p className="text-4xl leading-[1.15] md:text-6xl lg:text-7xl font-display font-bold text-white mb-5 md:mb-6">
