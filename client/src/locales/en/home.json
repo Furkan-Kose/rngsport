@@ -1,15 +1,15 @@
 {
   "seo": {
-    "title": "Home",
-    "description": "RNG Sport - a sports media agency providing professional photo, video and digital content for sports competitions and tournaments, with a focus on rhythmic gymnastics.",
+    "title": "Rhythmic Gymnastics & Sports Photography Agency",
+    "description": "Professional photo and video coverage at rhythmic gymnastics and sports competitions. Edited photos of every routine, full routine videos and reels, delivered to your private gallery.",
     "defaultDescription": "RNG Sport - a sports media agency providing professional photo, video and digital content for sports events, with a focus on rhythmic gymnastics. Capture your performance at competitions and tournaments.",
     "defaultKeywords": "rng sport, sports photography, rhythmic gymnastics photos, rhythmic gymnastics video, sports video, competition photos, tournament photography, sports media agency"
   },
   "hero": {
-    "imageAlt": "Rhythmic Gymnastics",
+    "imageAlt": "Gymnast performing at a rhythmic gymnastics competition",
     "titleLine1": "That Moment on the Carpet,",
     "titleLine2": "Always With You.",
-    "description": "Months of hard work, a performance of a few minutes and moments that never happen twice — we capture them with professional photos and videos.",
+    "description": "At rhythmic gymnastics competitions, we capture months of hard work, a performance of a few minutes and moments that never happen twice with professional photos and videos.",
     "reservation": "Book Now",
     "packages": "View Packages"
   },
@@ -51,7 +51,7 @@
   },
   "awards": {
     "title": "Award Ceremony Photos",
-    "imageAlt": "Award ceremony",
+    "imageAlt": "Rhythmic gymnastics competition award ceremony",
     "description": "Award ceremony photos are uploaded during competition day. You can view and download your child's podium photos free of charge.",
     "point1": "A separate gallery for each ceremony",
     "point2": "Download one by one or all at once",

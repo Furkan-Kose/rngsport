@@ -35,7 +35,16 @@ export const PriceBadge = ({ price, note }: { price: number; note?: string }) =>
  * wide: tek ürün varken geniş ekranda yatay kart (solda görsel, sağda metin) — dar ve
  * çok uzun tek bir dikey kart yerine. Telefonda yine dikey.
  */
-export const ProductCard = ({ product, wide = false }: { product: ShowcaseItem; wide?: boolean }) => {
+export const ProductCard = ({
+  product,
+  wide = false,
+  Heading = "h3",
+}: {
+  product: ShowcaseItem;
+  wide?: boolean;
+  /** Bölüm başlığı (h2) yoksa (/urunler) h2: başlık sırası atlamasın */
+  Heading?: "h2" | "h3";
+}) => {
   const { t } = useTranslation();
   return (
     <LocalizedLink
@@ -63,14 +72,14 @@ export const ProductCard = ({ product, wide = false }: { product: ShowcaseItem; 
       </div>
 
       <div className={cx("p-5 flex flex-col flex-1", wide && "md:p-8 md:justify-center")}>
-        <h3
+        <Heading
           className={cx(
             "font-semibold text-white group-hover:text-emerald-400 transition-colors",
             wide ? "text-lg md:text-2xl" : "text-lg",
           )}
         >
           {product.name}
-        </h3>
+        </Heading>
         {product.tagline && <p className="text-sm text-emerald-400 mt-1">{product.tagline}</p>}
         <p className={cx("text-sm text-zinc-400 mt-3 leading-relaxed", !wide && "flex-1")}>{product.summary}</p>
         <span className={cx("inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400", wide ? "mt-6" : "mt-4")}>
@@ -83,7 +92,7 @@ export const ProductCard = ({ product, wide = false }: { product: ShowcaseItem; 
 };
 
 /** Ürün ızgarası: tek ürün yatay ve geniş, iki ve üzeri iki sütun */
-export const ProductGrid = ({ items }: { items: ShowcaseItem[] }) => {
+export const ProductGrid = ({ items, Heading = "h3" }: { items: ShowcaseItem[]; Heading?: "h2" | "h3" }) => {
   const single = items.length === 1;
   return (
     <div
@@ -94,7 +103,7 @@ export const ProductGrid = ({ items }: { items: ShowcaseItem[] }) => {
     >
       {items.map((product, i) => (
         <Reveal key={product.slug} delay={i * STAGGER} className="h-full">
-          <ProductCard product={product} wide={single} />
+          <ProductCard product={product} wide={single} Heading={Heading} />
         </Reveal>
       ))}
     </div>

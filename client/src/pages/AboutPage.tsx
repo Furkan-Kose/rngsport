@@ -1,4 +1,4 @@
-import { Camera, Users, Trophy } from "lucide-react";
+import { ArrowRight, Camera, Users, Trophy } from "lucide-react";
 import SEO from "../components/SEO";
 import { Trans, useTranslation } from "react-i18next";
 import LocalizedLink from "../components/LocalizedLink";
@@ -105,7 +105,11 @@ const AboutPage = () => {
             <Reveal>
               <h2 className={cx(sectionTitleClass, "leading-tight mb-6")}>{t("pages.about.howTitle")}</h2>
               <p className="text-zinc-300 text-base sm:text-lg mb-4">{t("pages.about.how1")}</p>
-              <p className="text-zinc-300 text-base sm:text-lg mb-10">{t("pages.about.how2")}</p>
+              <p className="text-zinc-300 text-base sm:text-lg mb-4">{t("pages.about.how2")}</p>
+              <LocalizedLink to="/ritmik-cimnastik-fotografciligi" className={buttonClass("link", "md", "-ml-5 mb-10")}>
+                {t("pages.about.serviceLink")}
+                <ArrowRight className="w-4 h-4" aria-hidden />
+              </LocalizedLink>
             </Reveal>
 
             <div className="grid sm:grid-cols-2 gap-4">

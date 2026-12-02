@@ -78,9 +78,10 @@ Site üç dilde (Türkçe, İngilizce, Rusça) çalışır; yabancı katılımc�
 - **Öncelikli teslim:** Pakete göre seri başına ek ücretle 7 günde teslim seçeneği.
 - **Alet seçimi:** Her paket satırında seri sayısı kadar alet seçilir (Top, Labut, İp, Kurdele, Çember, Serbest). Çekim listesi eşleşmesi buna dayanır.
 - **Ödül törenleri:** Herkese açık, girişsiz tören galerileri. Tek tek veya toplu (zip) indirme.
+- **Blog:** Panelden yazılan, görselli ve isteğe bağlı İngilizce/Rusça çevirili yazılar.
 - **Galeri, Hakkımızda ve Ürünler** sayfaları (bkz. [Kişiye özel ürünler](#kişiye-özel-ürünler-e-ticaret)).
 - **Yasal metinler:** KVKK aydınlatma metni, gizlilik politikası, mesafeli satış sözleşmesi, iptal-iade koşulları. İngilizce ve Rusça çevirileri "bağlayıcı olan Türkçe metindir" notuyla sunulur.
-- **WhatsApp destek butonu**, mobil uyumlu tasarım, SEO (canonical, hreflang, Open Graph; çok dilli, veritabanından otomatik üretilen site haritası; kişisel sayfalar arama motorlarına kapalı).
+- **WhatsApp destek butonu**, mobil uyumlu tasarım, SEO (canonical, hreflang, Open Graph; çok dilli, veritabanından otomatik üretilen site haritası; build sırasında hazır HTML üretimi; ritmik cimnastik ve spor fotoğrafçılığı hizmet sayfaları; kişisel sayfalar arama motorlarına kapalı).
 
 ### Rezervasyon ve online ödeme
 
@@ -198,6 +199,7 @@ Fotoğraf/video paketlerinden **tamamen ayrı** bir mağaza. Sporcunun pozundan 
   - R2'ye görsel yükleme.
   - EN/RU çeviriler.
 - **Yarışmalar** (ana sayfa takvimi, rezervasyona açma) ve **Ödül törenleri** (tören oluşturma, sürükle-bırak toplu yükleme). Her ikisi de çeviri sekmeli.
+- **Blog:** Yazı ekleme ve düzenleme (paragraf, ara başlık, liste ve görsel blokları), yayına alma, sitedeki sırayı değiştirme.
 - **Kullanıcılar:**
   - Müşteri listesi ve müşteri detayı. Listede **son indirme** tarihi görünür; galerisi yüklenip hiç indirmeyenler hemen fark edilir.
   - Müşteriye özel galeri yükleme (fotoğraf ≤50 MB, video ≤1 GB, sayı sınırı yok, tarayıcıdan doğrudan R2'ye):

@@ -9,32 +9,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Fallback title (JS yoksa / SEO bileşeni olmayan sayfalar için).
-         description, canonical, keywords, og:*, twitter:* etiketleri
-         react-helmet (src/components/SEO.tsx) ile sayfa-bazlı yönetilir;
-         çiftlenmeyi önlemek için buraya statik EKLENMEZ. -->
-    <title>RNG Sport | Spor Fotoğraf & Video Çekim Ajansı</title>
+         description, canonical, og:*, twitter:* etiketleri sayfa bazında
+         src/components/SEO.tsx ile yazılır; çiftlenmeyi önlemek için buraya statik EKLENMEZ. -->
+    <title>RNG Sport | Ritmik Cimnastik ve Spor Fotoğrafçılığı</title>
+
+    <!-- Hazır HTML (scripts/prerender.mjs) yalnızca JS çalıştırmayan okuyucular içindir:
+         JS çalışan tarayıcıda gizlenir, src/main.tsx silip sayfayı sıfırdan çizer. -->
+    <script>document.documentElement.classList.add("js")</script>
+    <style>.js #root[data-prerendered]{visibility:hidden}</style>
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#10b981" />
     <meta name="msapplication-TileColor" content="#10b981" />
 
-    <!-- Structured Data -->
+    <!-- Structured Data (iletişim bilgileri src/lib/contact.ts ile aynı) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "RNG Sport",
-        "description": "Spor organizasyonları için profesyonel fotoğraf, video ve dijital içerik üretimi yapan spor medya ajansı.",
-        "url": "https://rngsport.com",
-        "logo": "https://rngsport.com/og-image.jpg",
-        "image": "https://rngsport.com/og-image.jpg",
-        "sameAs": [],
-        "areaServed": "TR",
-        "knowsAbout": [
-          "Ritmik Cimnastik",
-          "Spor Fotoğrafçılığı",
-          "Spor Video Çekimi",
-          "Yarışma ve Turnuva Çekimi"
+        "@graph": [
+          {
+            "@type": ["Organization", "ProfessionalService"],
+            "@id": "https://rngsport.com/#organization",
+            "name": "RNG Sport",
+            "description": "Ritmik cimnastik başta olmak üzere spor yarışmaları için profesyonel fotoğraf ve video çekimi yapan spor fotoğrafçılığı ajansı.",
+            "url": "https://rngsport.com",
+            "logo": "https://rngsport.com/logo-web.png",
+            "image": "https://rngsport.com/og-image.jpg",
+            "email": "range.media0@gmail.com",
+            "telephone": "+905512217635",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "İstanbul",
+              "addressCountry": "TR"
+            },
+            "areaServed": "TR",
+            "sameAs": ["https://www.instagram.com/range.media"],
+            "knowsAbout": [
+              "Ritmik Cimnastik Fotoğrafçılığı",
+              "Spor Fotoğrafçılığı",
+              "Spor Video Çekimi",
+              "Rhythmic Gymnastics Photography",
+              "Sports Photography"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rngsport.com/#website",
+            "name": "RNG Sport",
+            "url": "https://rngsport.com",
+            "inLanguage": ["tr", "en", "ru"],
+            "publisher": { "@id": "https://rngsport.com/#organization" }
+          }
         ]
       }
     </script>

@@ -81,8 +81,8 @@ const ShowcaseGallery = ({ items, columns = 3 }: ShowcaseGalleryProps) => {
       ) : (
         <ul className={cx("grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4", columns === 4 && "lg:grid-cols-4")}>
           {visible.map((item, index) => (
-            <Reveal key={item.id} delay={(index % 8) * 0.03}>
-              <li>
+            <li key={item.id}>
+              <Reveal delay={(index % 8) * 0.03}>
                 <button
                   type="button"
                   onClick={() => setOpenIndex(index)}
@@ -91,7 +91,7 @@ const ShowcaseGallery = ({ items, columns = 3 }: ShowcaseGalleryProps) => {
                 >
                   <img
                     src={thumbnailOf(item)}
-                    alt=""
+                    alt={`${item.title} — ${filterLabel(item.type)}`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -106,8 +106,8 @@ const ShowcaseGallery = ({ items, columns = 3 }: ShowcaseGalleryProps) => {
                     {item.title}
                   </span>
                 </button>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ul>
       )}

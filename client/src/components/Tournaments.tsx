@@ -55,12 +55,12 @@ const Tournaments = () => {
             const bookable = isBookable(tournament);
             const finished = tournament.status === "finished";
             return (
-              <Reveal key={tournament.id} delay={index * 0.05}>
-                <li
+              <li key={tournament.id}>
+                <Reveal delay={index * 0.05}>
+                <div
                   className={cx(
                     cardTone(bookable ? "soft" : "default"),
                     "p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4",
-                    finished && "opacity-60",
                   )}
                 >
                   <div className="flex items-start gap-4 min-w-0">
@@ -68,12 +68,19 @@ const Tournaments = () => {
                       <img
                         src={tournament.flag}
                         alt={tournament.flagAlt || tournament.location}
-                        className="w-10 h-7 rounded-sm object-cover ring-1 ring-white/15 shrink-0 mt-0.5"
+                        className={cx(
+                          "w-10 h-7 rounded-sm object-cover ring-1 ring-white/15 shrink-0 mt-0.5",
+                          finished && "opacity-50 grayscale",
+                        )}
                       />
                     )}
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-1.5">
-                        <h3 className="text-base md:text-lg font-semibold text-zinc-100">{tournament.name}</h3>
+                        {/* Biten yarışma sönük: kartın tamamına opacity vermek yazıların kontrastını
+                            okunmaz hale getiriyordu (erişilebilirlik testi), sadece ad ve bayrak sönükleşir */}
+                        <h3 className={cx("text-base md:text-lg font-semibold", finished ? "text-zinc-400" : "text-zinc-100")}>
+                          {tournament.name}
+                        </h3>
                         <StatusPill tournament={tournament} />
                       </div>
                       <div className="flex flex-wrap gap-x-4 gap-y-1 text-zinc-400 text-sm">
@@ -95,8 +102,9 @@ const Tournaments = () => {
                       <ArrowRight className="w-4 h-4" aria-hidden />
                     </LocalizedLink>
                   )}
-                </li>
-              </Reveal>
+                </div>
+                </Reveal>
+              </li>
             );
           })}
         </ul>

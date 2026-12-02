@@ -41,14 +41,14 @@ const Process = () => {
         />
 
         {/* Geniş ekran: ortada çizgi, kartlar bir solda bir sağda */}
-        <ol className="hidden md:block relative max-w-4xl mx-auto space-y-12">
-          <span aria-hidden className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-px bg-zinc-800" />
+        {/* Orta çizgi ::before ile: <ol> içinde yalnızca <li> olsun (erişilebilirlik) */}
+        <ol className="hidden md:block relative max-w-4xl mx-auto space-y-12 before:absolute before:left-1/2 before:top-0 before:bottom-0 before:-translate-x-1/2 before:w-px before:bg-zinc-800">
 
           {steps.map((step, index) => {
             const isLeft = index % 2 === 0;
             return (
-              <Reveal key={index} delay={index * STAGGER}>
-                <li className={cx("relative flex items-center", isLeft ? "justify-start" : "justify-end")}>
+              <li key={index}>
+                <Reveal delay={index * STAGGER} className={cx("relative flex items-center", isLeft ? "justify-start" : "justify-end")}>
                   <StepNumber n={step.number} className="absolute left-1/2 -translate-x-1/2 z-10 w-16 h-16 text-lg" />
 
                   <div className={cx("w-[calc(50%-3.5rem)]", isLeft ? "text-right" : "text-left")}>
@@ -57,8 +57,8 @@ const Process = () => {
                       <p className="text-zinc-400 text-sm leading-relaxed">{step.description}</p>
                     </div>
                   </div>
-                </li>
-              </Reveal>
+                </Reveal>
+              </li>
             );
           })}
         </ol>
@@ -66,8 +66,8 @@ const Process = () => {
         {/* Telefon: alt alta */}
         <ol className="md:hidden max-w-md mx-auto">
           {steps.map((step, index) => (
-            <Reveal key={index} delay={index * STAGGER}>
-              <li className="flex gap-4">
+            <li key={index}>
+              <Reveal delay={index * STAGGER} className="flex gap-4">
                 <div className="flex flex-col items-center">
                   <StepNumber n={step.number} className="w-12 h-12 text-sm" />
                   {index < steps.length - 1 && <span aria-hidden className="w-px flex-1 my-2 bg-zinc-800" />}
@@ -76,8 +76,8 @@ const Process = () => {
                   <h3 className="text-base font-bold text-zinc-100 mb-1.5">{step.title}</h3>
                   <p className="text-zinc-400 text-sm leading-relaxed">{step.description}</p>
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </div>

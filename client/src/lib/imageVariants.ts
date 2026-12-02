@@ -79,6 +79,21 @@ export const createImageVariants = (source: Blob): Promise<ImageVariants> =>
   });
 
 /**
+ * Tek bir küçültülmüş JPEG (blog görselleri): 20 MB'lık kamera dosyası sayfaya olduğu gibi
+ * konmasın. Görsel zaten küçükse yalnızca JPEG'e çevrilir. EXIF yönü uygulanır.
+ */
+export const resizeToJpeg = (source: Blob, maxEdge: number, quality = 0.85): Promise<Blob> =>
+  withDecodeSlot(async () => {
+    const bitmap = await createImageBitmap(source, { imageOrientation: "from-image" });
+    try {
+      const size = scaledSize(bitmap.width, bitmap.height, maxEdge);
+      return await toJpeg(bitmap, size.width, size.height, quality);
+    } finally {
+      bitmap.close();
+    }
+  });
+
+/**
  * Videodan kapak resmi (1. saniye ya da sürenin %10'u). Tarayıcının oynatamadığı codec'te
  * (ör. Windows Chrome'da HEVC .mov) hata verir; çağıran kapak resmisiz devam eder.
  */

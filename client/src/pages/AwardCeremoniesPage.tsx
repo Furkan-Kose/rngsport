@@ -88,8 +88,8 @@ const AwardCeremoniesPage = () => {
           ) : (
             <ul className={gridClass}>
               {ceremonies.map((ceremony, index) => (
-                <Reveal key={ceremony.id} delay={index * 0.05} className="h-full">
-                  <li className="h-full">
+                <li key={ceremony.id} className="h-full">
+                  <Reveal delay={index * 0.05} className="h-full">
                     <LocalizedLink
                       to={`/odul-torenleri/${ceremony.slug}`}
                       className={cx(
@@ -137,8 +137,8 @@ const AwardCeremoniesPage = () => {
                         </span>
                       </div>
                     </LocalizedLink>
-                  </li>
-                </Reveal>
+                  </Reveal>
+                </li>
               ))}
             </ul>
           )}

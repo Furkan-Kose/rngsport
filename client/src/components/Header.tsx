@@ -60,6 +60,7 @@ const Header = () => {
     { name: t("common.nav.gallery"), to: "/galeri" },
     { name: t("common.nav.awards"), to: "/odul-torenleri" },
     { name: t("common.nav.products"), to: "/urunler" },
+    { name: t("common.nav.blog"), to: "/blog" },
     { name: t("common.nav.about"), to: "/hakkimizda" },
     ...(isCustomer ? [{ name: t("common.nav.myPhotos"), to: "/galerim" }] : []),
   ];
@@ -96,7 +97,7 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Telefonda yalnızca sepet + menü; giriş ve rezervasyon menünün içinde.
+          {/* Telefonda yalnızca hesap + sepet + menü ikonları; rezervasyon menünün içinde.
               Gizleme max-sm:hidden ile: buttonClass zaten inline-flex verdiği için düz `hidden` ondan önce
               üretilip kaybeder ve butonlar sepeti/menüyü ekranın dışına iter. */}
           <div className="flex items-center gap-2">
@@ -113,6 +114,17 @@ const Header = () => {
             <LocalizedLink to="/rezervasyon" className={buttonClass("primary", "sm", "max-sm:hidden")}>
               <Calendar className="w-4 h-4" aria-hidden />
               {t("common.nav.reserve")}
+            </LocalizedLink>
+
+            {/* Telefonda hesap kısayolu (yukarıdaki yazılı düğme telefonda gizli): giriş yapılmışsa
+                profil / panel, yapılmamışsa giriş sayfası. sm:hidden bir varyant olduğu için
+                iconButtonClass'taki inline-flex'i ezer (düz hidden ezmezdi). */}
+            <LocalizedLink
+              to={isAuthenticated ? accountPath : "/giris"}
+              aria-label={isAuthenticated ? accountLabel : t("common.nav.login")}
+              className={iconButtonClass("secondary", "sm:hidden")}
+            >
+              <User className="w-5 h-5" aria-hidden />
             </LocalizedLink>
 
             <LocalizedLink

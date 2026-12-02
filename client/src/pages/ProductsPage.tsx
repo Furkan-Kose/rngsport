@@ -24,7 +24,7 @@ const ProductsPage = () => {
 
       <section className="pb-20">
         <div className="container mx-auto px-4">
-          <ProductGrid items={products} />
+          <ProductGrid items={products} Heading="h2" />
 
           <p className="text-center text-sm text-zinc-400 mt-10 max-w-xl mx-auto">
             {onSale.length > 0 ? t("pages.shop.listNote") : t("pages.products.notYet")}

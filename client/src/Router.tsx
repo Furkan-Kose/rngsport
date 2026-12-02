@@ -7,6 +7,9 @@ import { DEFAULT_LANG, LANGUAGES, type Lang } from "./i18n";
 
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
+import ServicePage from "./pages/ServicePage";
+import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
 import GalleryPage from "./pages/GalleryPage";
 import PackagesPage from "./pages/PackagesPage";
 import ProductsPage from "./pages/ProductsPage";
@@ -53,6 +56,8 @@ const UserGalleryPage = lazy(() => import("./pages/admin/UserGalleryPage"));
 const TournamentsPage = lazy(() => import("./pages/admin/TournamentsPage"));
 const AdminAwardCeremoniesPage = lazy(() => import("./pages/admin/AwardCeremoniesPage"));
 const AwardCeremonyGalleryPage = lazy(() => import("./pages/admin/AwardCeremonyGalleryPage"));
+const BlogPostsPage = lazy(() => import("./pages/admin/BlogPostsPage"));
+const BlogEditorPage = lazy(() => import("./pages/admin/BlogEditorPage"));
 const LoyaltyPage = lazy(() => import("./pages/admin/LoyaltyPage"));
 const ShopProductsPage = lazy(() => import("./pages/admin/ShopProductsPage"));
 const ShopOrdersPage = lazy(() => import("./pages/admin/ShopOrdersPage"));
@@ -76,6 +81,11 @@ const publicRoutes = (lang: Lang) => {
         children: [
           { index: true, element: <HomePage /> },
           { path: "hakkimizda", element: <AboutPage /> },
+          // SEO hizmet sayfaları (adresler backend sitemap.controller.js ve scripts/prerender.mjs listelerinde de var)
+          { path: "ritmik-cimnastik-fotografciligi", element: <ServicePage variant="gymnastics" /> },
+          { path: "spor-fotografciligi", element: <ServicePage variant="sport" /> },
+          { path: "blog", element: <BlogPage /> },
+          { path: "blog/:slug", element: <BlogPostPage /> },
           { path: "galeri", element: <GalleryPage /> },
           { path: "odul-torenleri", element: <AwardCeremoniesPage /> },
           { path: "odul-torenleri/:slug", element: <AwardCeremonyDetailPage /> },
@@ -204,6 +214,14 @@ export const router = createBrowserRouter([
       {
         path: "/admin/award-ceremonies/:id",
         element: <AwardCeremonyGalleryPage />,
+      },
+      {
+        path: "/admin/blog",
+        element: <BlogPostsPage />,
+      },
+      {
+        path: "/admin/blog/:id",
+        element: <BlogEditorPage />,
       },
       {
         path: "/admin/loyalty",

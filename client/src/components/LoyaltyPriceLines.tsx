@@ -59,7 +59,7 @@ const LoyaltyPriceLines = ({
       )}
       {isGuest && (
         <p className="text-sm text-zinc-400">
-          <LocalizedLink to={`/giris?redirect=${loginRedirect}`} className="text-emerald-400 hover:underline">
+          <LocalizedLink to={`/giris?redirect=${loginRedirect}`} className="text-emerald-400 underline underline-offset-4">
             {t("checkout.loyalty.login")}
           </LocalizedLink>{" "}
           {t("checkout.loyalty.loginHint")}

@@ -89,6 +89,7 @@
     "typeFilter": "File type"
   },
   "awards": {
+    "photoAlt": "{{title}} award ceremony photo {{n}}",
     "seoTitle": "Award Ceremonies",
     "seoDescription": "Award ceremony photos from our competitions. Access the photos of our little stars on the podium and download them one by one or all at once.",
     "seoKeywords": "award ceremony photos, rhythmic gymnastics award ceremony, podium photos, competition photos",
@@ -169,7 +170,193 @@
     "removed": "Package removed from cart",
     "added": "{{name}} added to cart!"
   },
+  "blog": {
+    "seoTitle": "Blog",
+    "seoDescription": "Articles on rhythmic gymnastics competitions, sports photography and competition-day coverage.",
+    "heroAlt": "Ribbon routine at a rhythmic gymnastics competition",
+    "title": "Blog",
+    "intro": "Notes from competitions and articles on sports photography and competition day.",
+    "empty": "No articles yet.",
+    "read": "Read article",
+    "back": "All articles",
+    "notFoundTitle": "Article not found",
+    "notFoundText": "This article may have been removed or not published in this language.",
+    "ctaTitle": "Make sure your athlete's performance is captured",
+    "ctaText": "Browse our packages for photo and video coverage on competition day.",
+    "ctaPackages": "View Packages",
+    "ctaService": "Our service"
+  },
+  "sportService": {
+    "seoTitle": "Sports Photography & Video Coverage",
+    "seoDescription": "Professional photo and video coverage for sports competitions, tournaments and events. RNG Sport is a sports photography agency that delivers to every athlete's private gallery.",
+    "seoKeywords": "sports photography, sports photography agency, sports photographer, sports video, tournament photographer, competition photography, sports event coverage",
+    "serviceType": "Sports photography and video coverage",
+    "heroAlt": "Athlete leaping during a competition in a sports hall",
+    "heroHighlight": "Sports Photography",
+    "heroAfter": " & Video Coverage",
+    "heroText": "At competitions, tournaments and sports events we shoot every athlete and deliver the photos and videos to their private galleries.",
+    "intro1": "RNG Sport is a sports photography agency producing photo and video coverage at sports events. We work at competitions, tournaments and events across different sports, with rhythmic gymnastics as our main focus.",
+    "intro2": "Good sports photography starts with knowing the sport, the venue layout and the competition flow. We plan these together before the event, follow the athletes throughout, then edit the shots and deliver them to the athletes and the organisers.",
+    "relatedLink": "Our rhythmic gymnastics photography service",
+    "offersTitle": "What We Do for Sports Events",
+    "offers": [
+      {
+        "title": "Competition and tournament photos",
+        "text": "Every athlete's performance in selected, edited photos, shot with several cameras and from different angles when needed."
+      },
+      {
+        "title": "Video and reels",
+        "text": "Full performance videos and short, vertical, edited clips for social media."
+      },
+      {
+        "title": "A private gallery for every athlete",
+        "text": "Each athlete's photos and videos go to their own gallery; they get an email when ready and can download them one by one or all at once."
+      },
+      {
+        "title": "Award ceremony and event galleries",
+        "text": "Award ceremony and event photos are published in a public gallery that anyone can view and download without signing in."
+      }
+    ],
+    "stepsTitle": "How We Work at Events",
+    "steps": [
+      {
+        "title": "Planning",
+        "text": "Together we look at the sport, the venue, the competition flow and the size of the event, and decide on the crew, the number of cameras and the content plan."
+      },
+      {
+        "title": "Booking and stand",
+        "text": "Athletes and parents can book coverage online in advance or at our stand on competition day, so we know who to shoot."
+      },
+      {
+        "title": "Shooting on the day",
+        "text": "We follow athletes on the competition list and shoot every performance and the award ceremony."
+      },
+      {
+        "title": "Editing and delivery",
+        "text": "We select and edit the best shots and deliver them to athletes through private galleries, and to the organisers and public through public galleries."
+      }
+    ],
+    "samplesTitle": "Shots from Our Events",
+    "samplesText": "Performance, podium and ceremony moments from competitions we covered.",
+    "sampleAlt": "Sports competition photo {{n}}",
+    "galleryCta": "See the full gallery",
+    "competitionsTitle": "Events We Cover",
+    "competitionsText": "Competitions and tournaments we have covered and will cover.",
+    "faqTitle": "Frequently Asked Questions",
+    "faq": [
+      {
+        "q": "Which sports do you cover?",
+        "a": "Our speciality is rhythmic gymnastics, and we also work at competitions, tournaments and events in other sports. Tell us about your event and we will plan the coverage together."
+      },
+      {
+        "q": "How do we plan coverage for our event?",
+        "a": "Message us on WhatsApp; we will talk about the sport, dates, venue and number of participants and plan the crew and content together."
+      },
+      {
+        "q": "How do athletes get their photos?",
+        "a": "Each athlete's photos and videos are uploaded to their private gallery. We email them when ready, and files can be downloaded one by one or all at once."
+      },
+      {
+        "q": "Who can see the award ceremony photos?",
+        "a": "Award ceremony galleries are public; athletes, parents and clubs can view and download them without signing in."
+      },
+      {
+        "q": "How long does delivery take?",
+        "a": "It depends on the package and the size of the event; photos are usually ready within 10–25 days."
+      }
+    ],
+    "ctaTitle": "Let's plan your event together",
+    "ctaText": "Message us to plan coverage for your competition, tournament or event. If you are an athlete, browse our packages.",
+    "ctaContact": "Message us on WhatsApp",
+    "ctaPackages": "View Packages",
+    "whatsappMessage": "Hello, I would like information about photo and video coverage for our event."
+  },
+  "service": {
+    "relatedLink": "Sports photography for all sports events",
+    "seoTitle": "Rhythmic Gymnastics Photography & Video",
+    "seoDescription": "Professional photo and video coverage at rhythmic gymnastics competitions: edited photos of every routine, full routine videos and reels. Gymnastics competition photography by RNG Sport.",
+    "seoKeywords": "rhythmic gymnastics photography, gymnastics photography, gymnastics competition photography, rhythmic gymnastics video, sports photography agency, sports photography",
+    "serviceType": "Rhythmic gymnastics photography and video",
+    "heroAlt": "Gymnast leaping with a ribbon at a rhythmic gymnastics competition",
+    "heroHighlight": "Rhythmic Gymnastics",
+    "heroAfter": " Photography & Video",
+    "heroText": "On competition day we shoot every routine with two cameras, edit it and deliver it to your private gallery.",
+    "intro1": "RNG Sport is a sports photography agency working at sports competitions, with a focus on rhythmic gymnastics. We capture athletes' performances in photos and videos at national and international rhythmic gymnastics competitions.",
+    "intro2": "Gymnastics competition photography means catching short moments that never happen twice, from the right spot at the right time. With a team that knows the competition flow and how each apparatus moves, we follow every routine from start to finish.",
+    "offersTitle": "What We Shoot on Competition Day",
+    "offers": [
+      {
+        "title": "Competition photos",
+        "text": "At least 40 selected and edited photos of each routine, with colour and contrast editing, shot from two angles as backup."
+      },
+      {
+        "title": "Full routine video",
+        "text": "The athlete's whole routine, filmed with two cameras and basic colour grading."
+      },
+      {
+        "title": "Reels",
+        "text": "A 30-second vertical (9:16) video with dynamic editing, ready for Instagram and TikTok."
+      },
+      {
+        "title": "Award ceremony",
+        "text": "Award ceremony photos are published in a public gallery; anyone can view and download them without signing in."
+      }
+    ],
+    "stepsTitle": "How It Works",
+    "steps": [
+      {
+        "title": "Choose your package",
+        "text": "Pick photos, video or both. Pay online, or book and pay at our stand on competition day."
+      },
+      {
+        "title": "Shooting on competition day",
+        "text": "We shoot every routine with two cameras from two angles. We follow athletes on the competition start list, so no routine is missed."
+      },
+      {
+        "title": "Selection and editing",
+        "text": "We select the best shots, edit colour and contrast, and edit the videos."
+      },
+      {
+        "title": "Delivery to your private gallery",
+        "text": "We email you when your files are ready. Download your photos and videos one by one or all at once from your private gallery."
+      }
+    ],
+    "samplesTitle": "Sample Shots",
+    "samplesText": "A few moments from rhythmic gymnastics competitions we covered.",
+    "sampleAlt": "Rhythmic gymnastics competition photo {{n}}",
+    "galleryCta": "See the full gallery",
+    "competitionsTitle": "Competitions We Cover",
+    "competitionsText": "Rhythmic gymnastics competitions we have covered and will cover.",
+    "faqTitle": "Frequently Asked Questions",
+    "faq": [
+      {
+        "q": "What is a routine, and how many should I choose?",
+        "a": "A routine is one performance by the athlete with a single apparatus. Choose as many routines as your athlete will perform; booking more than one gives you a discount."
+      },
+      {
+        "q": "When are the photos and videos delivered?",
+        "a": "The delivery time is listed in each package; photos are usually ready within 10–25 days. With the priority option you get your photos sooner."
+      },
+      {
+        "q": "How do I get my files?",
+        "a": "We email you when your files are ready. You can view your photos and videos in your private gallery and download them one by one or all at once."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "You can pay for packages online by card, or book and pay at our stand on competition day."
+      },
+      {
+        "q": "Which competitions do you cover?",
+        "a": "We work at national and international rhythmic gymnastics competitions in Turkey. The competition open for booking is shown in the calendar on the home page. If you are an organiser, message us on WhatsApp to plan the coverage."
+      }
+    ],
+    "ctaTitle": "Make sure your athlete's performance is captured",
+    "ctaText": "Browse the packages, choose the one that suits you and leave the shooting on competition day to us.",
+    "ctaPackages": "View Packages",
+    "ctaReserve": "Book Now"
+  },
   "about": {
+    "serviceLink": "Our rhythmic gymnastics photo and video service",
     "seoTitle": "About Us",
     "seoDescription": "RNG Sport is a sports media agency providing photo and video coverage at sports events, with a focus on rhythmic gymnastics. Read how we work on competition day.",
     "seoKeywords": "about rng sport, sports media agency, rhythmic gymnastics film crew, competition photographer, tournament video",

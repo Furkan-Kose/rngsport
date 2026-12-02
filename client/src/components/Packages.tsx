@@ -28,6 +28,8 @@ interface PackageCardProps {
   featured?: boolean;
   /** Rezervasyona açık yarışma var mı (yoksa düğmeler pasif) */
   bookingOpen: boolean;
+  /** Kart başlığının seviyesi: bölüm başlığı (h2) varsa h3, yoksa (/paketler) h2 */
+  Heading: "h2" | "h3";
 }
 
 /**
@@ -37,7 +39,7 @@ interface PackageCardProps {
  *  - "Online öde": sepete eklenip sepete gidilir, kartla ödenir (online fiyat)
  * Fiyatlar yalnızca gösterim içindir; sunucu her kaydı veritabanından fiyatlar.
  */
-const PackageCard = ({ pkg, featured = false, bookingOpen }: PackageCardProps) => {
+const PackageCard = ({ pkg, featured = false, bookingOpen, Heading }: PackageCardProps) => {
   const { addToCart, isInCart } = useCart();
   const { t } = useTranslation();
   const navigate = useLocalizedNavigate();
@@ -82,7 +84,7 @@ const PackageCard = ({ pkg, featured = false, bookingOpen }: PackageCardProps) =
       </div>
 
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="text-lg font-semibold text-zinc-100 mb-4">{pkg.name}</h3>
+        <Heading className="text-lg font-semibold text-zinc-100 mb-4">{pkg.name}</Heading>
 
         {/* Seri seçimi: iki düğmedeki fiyat seçilen seriye göre değişir */}
         <div role="group" aria-label={t("checkout.reservation.seriesCount")} className="grid grid-cols-3 gap-2 mb-5">
@@ -167,6 +169,8 @@ const gridClassFor = (count: number) =>
 
 /** hideHeader: sayfa başlığı zaten varsa (/paketler) bölüm başlığı gösterilmez */
 const Packages = ({ hideHeader = false }: { hideHeader?: boolean }) => {
+  // Başlık sırası atlamasın (h1 → h3): bölüm başlığı yoksa kart ve kutu başlıkları h2
+  const Heading = hideHeader ? "h2" : "h3";
   const { t, i18n } = useTranslation();
   const { open, loading: tournamentsLoading } = useTournaments();
   const [packages, setPackages] = useState<Package[]>([]);
@@ -217,14 +221,14 @@ const Packages = ({ hideHeader = false }: { hideHeader?: boolean }) => {
           <div className={cx(cardClass, "p-5 flex gap-4")}>
             <CalendarCheck className="w-6 h-6 text-emerald-400 shrink-0" aria-hidden />
             <div>
-              <h3 className="font-semibold text-zinc-100">{t("home.packages.wayReserveTitle")}</h3>
+              <Heading className="font-semibold text-zinc-100">{t("home.packages.wayReserveTitle")}</Heading>
               <p className="mt-1 text-sm text-zinc-400">{t("home.packages.wayReserveText")}</p>
             </div>
           </div>
           <div className={cx(cardClass, "p-5 flex gap-4")}>
             <CreditCard className="w-6 h-6 text-emerald-400 shrink-0" aria-hidden />
             <div>
-              <h3 className="font-semibold text-zinc-100">{t("home.packages.wayOnlineTitle")}</h3>
+              <Heading className="font-semibold text-zinc-100">{t("home.packages.wayOnlineTitle")}</Heading>
               <p className="mt-1 text-sm text-zinc-400">{t("home.packages.wayOnlineText")}</p>
             </div>
           </div>
@@ -258,7 +262,7 @@ const Packages = ({ hideHeader = false }: { hideHeader?: boolean }) => {
           <div className="space-y-8">
             {fullPackage && (
               <Reveal className="mx-auto w-full max-w-sm">
-                <PackageCard pkg={fullPackage} featured bookingOpen={bookingOpen} />
+                <PackageCard pkg={fullPackage} featured bookingOpen={bookingOpen} Heading={Heading} />
               </Reveal>
             )}
 
@@ -268,7 +272,7 @@ const Packages = ({ hideHeader = false }: { hideHeader?: boolean }) => {
               >
                 {otherPackages.map((pkg, i) => (
                   <Reveal key={pkg.id} delay={i * STAGGER} className="h-full mx-auto w-full max-w-sm md:max-w-none">
-                    <PackageCard pkg={pkg} bookingOpen={bookingOpen} />
+                    <PackageCard pkg={pkg} bookingOpen={bookingOpen} Heading={Heading} />
                   </Reveal>
                 ))}
               </div>

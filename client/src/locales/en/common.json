@@ -1,5 +1,8 @@
 {
   "nav": {
+    "sportService": "Sports Photography",
+    "blog": "Blog",
+    "service": "Gymnastics Photography",
     "home": "Home",
     "about": "About Us",
     "gallery": "Gallery",

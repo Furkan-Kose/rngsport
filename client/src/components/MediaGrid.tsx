@@ -12,10 +12,12 @@ interface MediaGridProps {
   selecting?: boolean;
   selectedIds?: Set<string>;
   onToggleSelect?: (id: string) => void;
+  /** Görselin alt metni (herkese açık ödül töreni galerisi; arama motorları için). Verilmezse boş. */
+  altText?: (item: MediaItem, index: number) => string;
 }
 
 // Tıklayınca lightbox açan, hover'da indirme butonu çıkan foto/video ızgarası
-const MediaGrid = ({ items, onOpen, onDownload, downloadingId, selecting = false, selectedIds, onToggleSelect }: MediaGridProps) => {
+const MediaGrid = ({ items, onOpen, onDownload, downloadingId, selecting = false, selectedIds, onToggleSelect, altText }: MediaGridProps) => {
   const { t } = useTranslation();
   const activate = (id: string, index: number) => (selecting ? onToggleSelect?.(id) : onOpen(index));
   return (
@@ -51,7 +53,7 @@ const MediaGrid = ({ items, onOpen, onDownload, downloadingId, selecting = false
         ) : (
           <img
             src={gridSrc(item)}
-            alt=""
+            alt={altText?.(item, index) ?? ""}
             loading="lazy"
             draggable={false}
             className={`w-full h-full object-cover transition-transform duration-300 ${selecting ? "" : "group-hover:scale-105"} ${selected ? "scale-95 rounded-lg" : ""}`}

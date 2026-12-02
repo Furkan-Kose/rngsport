@@ -513,3 +513,23 @@ model GalleryHidden {
   @@id([userId, album])
   @@map("gallery_hidden")
 }
+
+// Blog yazıları (herkese açık /blog). İçerik bloklardan oluşur; görseller R2'de
+// blog/{slug}_{id}/{uuid}.jpg (yazı başına bir klasör) ve /api/blog/image/... üzerinden sabit adresle sunulur.
+model BlogPost {
+  id           String    @id @default(cuid())
+  slug         String    @unique // URL: /blog/{slug}
+  title        String
+  excerpt      String? // Kısa özet: kart + meta açıklaması (boşsa ilk paragraftan)
+  coverImage   String? // R2 key
+  blocks       Json      @default("[]") // [{ id, type: paragraph|heading|list|image, text?, items?, key?, caption? }]
+  translations Json? // { en: { title, excerpt, "block:<id>": metin | [satırlar] }, ru: {...} }
+  published    Boolean   @default(false)
+  publishedAt  DateTime? // ilk yayınlandığı an (sitede tarih olarak görünür)
+  sortOrder    Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([published, sortOrder])
+  @@map("blog_posts")
+}

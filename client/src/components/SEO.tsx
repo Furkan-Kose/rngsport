@@ -14,6 +14,10 @@ interface SEOProps {
   /** Referer gönderilmesin: adresinde gizli token olan sayfalar (paylaşım linki). Sepet/ödeme
    *  sayfalarında kullanılmaz — iyzico gibi dış servislere giden istekleri etkileyebilir. */
   noReferrer?: boolean;
+  /** Sayfaya özel yapılandırılmış veri (schema.org), <script type="application/ld+json"> olarak yazılır */
+  jsonLd?: object;
+  /** Sayfanın bulunduğu diller (hreflang). Verilmezse üç dil; blog yazısı yalnızca çevrildiği dillerde */
+  languages?: readonly Lang[];
 }
 
 const SITE_NAME = "RNG Sport";
@@ -35,6 +39,8 @@ const SEO = ({
   type = "website",
   noindex = false,
   noReferrer = false,
+  jsonLd,
+  languages = LANGUAGES,
 }: SEOProps) => {
   const { t } = useTranslation();
   const lang = useLang();
@@ -58,13 +64,14 @@ const SEO = ({
       <title>{fullTitle}</title>
       <meta name="description" content={desc} />
       <meta name="keywords" content={kw} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      {/* noindex sayfada ikinci bir "index, follow" yazılmaz (çelişen iki robots etiketi olmasın) */}
+      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
       {noReferrer && <meta name="referrer" content="no-referrer" />}
       <link rel="canonical" href={url} />
-      {LANGUAGES.map((l) => (
+      {languages.map((l) => (
         <link key={l} rel="alternate" hrefLang={l} href={urlFor(l)} />
       ))}
-      <link rel="alternate" hrefLang="x-default" href={urlFor(DEFAULT_LANG)} />
+      {languages.includes(DEFAULT_LANG) && <link rel="alternate" hrefLang="x-default" href={urlFor(DEFAULT_LANG)} />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
@@ -83,11 +90,12 @@ const SEO = ({
       <meta name="twitter:image" content={fullImage} />
 
       {/* Additional SEO Tags */}
-      <meta name="robots" content="index, follow" />
-      <meta name="googlebot" content="index, follow" />
+      {!noindex && <meta name="googlebot" content="index, follow" />}
       <meta name="author" content="RNG Sport" />
       <meta name="language" content={LANGUAGE_NAMES[lang]} />
       <meta name="revisit-after" content="7 days" />
+
+      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </>
   );
 };

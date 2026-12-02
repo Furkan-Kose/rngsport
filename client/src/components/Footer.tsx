@@ -15,7 +15,10 @@ const Footer = () => {
     { name: t("common.nav.gallery"), to: "/galeri" },
     { name: t("common.nav.awards"), to: "/odul-torenleri" },
     { name: t("common.nav.products"), to: "/urunler" },
+    { name: t("common.nav.blog"), to: "/blog" },
     { name: t("common.nav.about"), to: "/hakkimizda" },
+    { name: t("common.nav.service"), to: "/ritmik-cimnastik-fotografciligi" },
+    { name: t("common.nav.sportService"), to: "/spor-fotografciligi" },
   ];
 
   const legalLinks = [

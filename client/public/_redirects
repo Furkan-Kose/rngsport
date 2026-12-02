@@ -1,5 +1,12 @@
+# Netlify'ın kendi adresi sitenin ikinci bir kopyasıydı (Google iki ayrı site görür): kalıcı olarak
+# asıl alan adına. Önizleme adresleri (deploy-preview-…--rngsport.netlify.app) etkilenmez.
+https://rngsport.netlify.app/* https://rngsport.com/:splat 301!
+
 # Site haritası backend'de veritabanından üretilir (yeni ödül törenleri / ürünler otomatik girer).
 # "200!" zorlar: aynı adlı statik dosya olsa bile proxy kullanılır.
 /sitemap.xml  https://api.rngsport.com/sitemap.xml  200!
 
-/* /index.html 200
+# Hazır HTML'i olan sayfalar (scripts/prerender.mjs → hakkimizda.html, en/paketler.html …) kendi
+# dosyasından sunulur; geri kalan her adres boş SPA kabuğuna (spa.html) düşer. index.html değil:
+# o artık ana sayfanın hazır HTML'i.
+/* /spa.html 200

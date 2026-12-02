@@ -200,6 +200,7 @@ const AwardCeremonyDetailPage = () => {
                   selecting={selection.active}
                   selectedIds={selection.selected}
                   onToggleSelect={selection.toggle}
+                  altText={(_, i) => t("pages.awards.photoAlt", { title: ceremony.title, n: i + 1 })}
                 />
                 {hasMore && (
                   <div className="flex justify-center mt-8">

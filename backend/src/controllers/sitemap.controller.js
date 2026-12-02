@@ -19,6 +19,8 @@ const STATIC_PAGES = [
   ["", "weekly", "1.0"],
   ["paketler", "weekly", "0.9"],
   ["rezervasyon", "weekly", "0.9"],
+  ["ritmik-cimnastik-fotografciligi", "monthly", "0.9"], // hizmet sayfaları (SEO)
+  ["spor-fotografciligi", "monthly", "0.9"],
   ["odul-torenleri", "weekly", "0.8"],
   ["urunler", "weekly", "0.8"],
   ["galeri", "monthly", "0.7"],
@@ -43,10 +45,11 @@ const escapeXml = (s) =>
 
 const day = (date) => (date ? new Date(date).toISOString().slice(0, 10) : null);
 
-const entry = ({ path, lastmod, changefreq, priority }) =>
-  LANGS.map((lang) => {
+// langs: sayfanın bulunduğu diller (blog yazısı yalnızca çevrildiği dillerde vardır)
+const entry = ({ path, lastmod, changefreq, priority, langs = LANGS }) =>
+  langs.map((lang) => {
     const alternates = [
-      ...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${escapeXml(urlFor(l, path))}"/>`),
+      ...langs.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${escapeXml(urlFor(l, path))}"/>`),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(urlFor("tr", path))}"/>`,
     ].join("\n");
     return [
@@ -63,11 +66,15 @@ const entry = ({ path, lastmod, changefreq, priority }) =>
   }).join("\n");
 
 export const getSitemap = async (req, res) => {
-  const [ceremonies, products, latestPackage, latestTournament] = await Promise.all([
+  const [ceremonies, products, latestPackage, latestTournament, posts] = await Promise.all([
     prisma.awardCeremony.findMany({ select: { slug: true, updatedAt: true }, orderBy: { sortOrder: "asc" } }),
     prisma.shopProduct.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
     prisma.package.findFirst({ orderBy: { updatedAt: "desc" }, select: { updatedAt: true } }),
     prisma.tournament.findFirst({ orderBy: { updatedAt: "desc" }, select: { updatedAt: true } }),
+    // Blog tablosu henüz yoksa (db:push yapılmadı) site haritası yine üretilsin
+    Promise.resolve()
+      .then(() => prisma.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true, translations: true } }))
+      .catch(() => []),
   ]);
 
   const visibleProducts = products.filter((p) => !RETIRED_PRODUCT_SLUGS.has(p.slug));
@@ -80,7 +87,13 @@ export const getSitemap = async (req, res) => {
     rezervasyon: day(latestPackage?.updatedAt),
     "odul-torenleri": newest(...ceremonies.map((c) => c.updatedAt)),
     urunler: newest(...visibleProducts.map((p) => p.updatedAt)),
+    blog: newest(...posts.map((p) => p.updatedAt)),
   };
+
+  // Yazının bulunduğu diller (Türkçe hep; EN/RU başlığı çevrildiyse)
+  const postLangs = (p) => LANGS.filter((l) => l === "tr" || p.translations?.[l]?.title);
+  // Blog listesi yalnızca en az bir yazısı olan dillerde (boş /en/blog Google'a ince sayfa olarak gitmesin)
+  const blogLangs = LANGS.filter((l) => posts.some((p) => postLangs(p).includes(l)));
 
   const urls = [
     ...STATIC_PAGES.map(([path, changefreq, priority]) =>
@@ -91,6 +104,12 @@ export const getSitemap = async (req, res) => {
     ),
     ...ceremonies.map((c) =>
       entry({ path: `odul-torenleri/${c.slug}`, changefreq: "monthly", priority: "0.6", lastmod: day(c.updatedAt) }),
+    ),
+    ...(blogLangs.length
+      ? [entry({ path: "blog", changefreq: "weekly", priority: "0.7", lastmod: dynamicLastmod.blog, langs: blogLangs })]
+      : []),
+    ...posts.map((p) =>
+      entry({ path: `blog/${p.slug}`, changefreq: "monthly", priority: "0.7", lastmod: day(p.updatedAt), langs: postLangs(p) }),
     ),
   ];
 
