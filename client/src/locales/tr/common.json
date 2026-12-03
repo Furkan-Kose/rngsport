@@ -1,7 +1,8 @@
 {
   "cookies": {
     "label": "Çerez izni",
-    "text": "Siteyi geliştirmek için Google Analytics ile ziyaret istatistiği toplamak istiyoruz. Bunun için çerez kullanılır; izin vermezseniz site aynen çalışır.",
+    "title": "Çerezleri kullanıyoruz",
+    "text": "Size daha iyi bir deneyim sunmak ve sitemizi geliştirmek için çerezler kullanıyoruz.",
     "accept": "Kabul et",
     "reject": "Reddet",
     "policy": "Gizlilik politikası",
