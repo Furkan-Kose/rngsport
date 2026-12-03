@@ -148,6 +148,8 @@ export const register = async (req, res) => {
 };
 
 export const getMe = async (req, res) => {
+  // Misafir (optionalAuth token bulamadı / geçersiz): hata değil, oturum yok
+  if (!req.user) return res.status(200).json({ success: true, user: null });
   try {
     const user = await prisma.user.findUnique({
       where: { id: req.user.id },
@@ -157,12 +159,8 @@ export const getMe = async (req, res) => {
       },
     });
 
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'Kullanıcı bulunamadı'
-      });
-    }
+    // Token geçerli ama hesap silinmiş: oturum yok sayılır (konsola hata düşmesin)
+    if (!user) return res.status(200).json({ success: true, user: null });
 
     res.status(200).json({ success: true, user: publicUser(user) });
   } catch (error) {

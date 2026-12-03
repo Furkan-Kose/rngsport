@@ -1,14 +1,23 @@
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router";
 import { MotionConfig, motion } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import WpButton from "../components/WpButton";
 import LangSuggestBanner from "../components/LangSuggestBanner";
+import CookieConsent from "../components/CookieConsent";
+import { trackPageView } from "../lib/analytics";
 import { PAGE } from "../lib/motion";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
+
+  // Google Analytics sayfa görüntülemesi (izin verilmişse; SPA olduğu için her rota değişiminde).
+  // Bir tık sonra: React 19 yeni sayfanın <title>'ını yazmış olsun.
+  useEffect(() => {
+    const timer = setTimeout(() => trackPageView(pathname), 0);
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   return (
     // reducedMotion="user": işletim sisteminde "hareketi azalt" açıksa animasyonlar kapanır
@@ -36,6 +45,7 @@ const MainLayout = () => {
         <Footer />
         <WpButton />
         <LangSuggestBanner />
+        <CookieConsent />
       </main>
     </MotionConfig>
   );

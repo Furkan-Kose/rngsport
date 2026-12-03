@@ -6,6 +6,10 @@ https://rngsport.netlify.app/* https://rngsport.com/:splat 301!
 # "200!" zorlar: aynı adlı statik dosya olsa bile proxy kullanılır.
 /sitemap.xml  https://api.rngsport.com/sitemap.xml  200!
 
+# /.well-known/ altındaki makine dosyaları (ard.json vb.) bizde yok: SPA sayfası 200 ile dönerse
+# araçlar "geçersiz dosya" sayıyor. Gerçek 404 dönsün.
+/.well-known/*  /spa.html  404
+
 # Hazır HTML'i olan sayfalar (scripts/prerender.mjs → hakkimizda.html, en/paketler.html …) kendi
 # dosyasından sunulur; geri kalan her adres boş SPA kabuğuna (spa.html) düşer. index.html değil:
 # o artık ana sayfanın hazır HTML'i.

@@ -169,6 +169,8 @@ const renderPage = async (browser, origin, route, apiOrigin) => {
       // Videolar hazır HTML'e girmez: gizli olsa da tarayıcı autoplay videoyu indirmeye başlıyordu
       // (telefon, 1280 px'te çekilmiş masaüstü videosunu da indiriyordu). Arama motoruna değeri yok.
       root.querySelectorAll("video, iframe").forEach((el) => el.remove());
+      // Kullanıcıya özel katmanlar (çerez onayı vb.) hazır HTML'e girmez
+      document.querySelectorAll("[data-no-prerender]").forEach((el) => el.remove());
       // Gövdede yalnızca #root ve betikler kalsın (portal ile eklenmiş katmanlar olmasın)
       [...document.body.children].forEach((el) => {
         if (el !== root && el.tagName !== "SCRIPT") el.remove();

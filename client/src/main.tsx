@@ -4,6 +4,7 @@ import "@fontsource-variable/onest";
 import "./index.css";
 import "./i18n"; // dil ayarı, App'ten önce yüklenmeli
 import App from "./App.tsx";
+import { initAnalytics } from "./lib/analytics";
 
 // Yeni bir deploy'dan sonra açık kalmış eski sekme, artık olmayan bir sayfa parçasını (lazy chunk)
 // isterse yükleme hata verir. Sayfayı bir kez yenileyip yeni sürümü alırız. Son yenilemenin zamanı
@@ -19,6 +20,9 @@ window.addEventListener("vite:preloadError", (event) => {
   event.preventDefault();
   window.location.reload();
 });
+
+// Google Analytics: yalnızca daha önce izin verilmişse yüklenir (lib/analytics.ts)
+initAnalytics();
 
 const rootElement = document.getElementById("root")!;
 

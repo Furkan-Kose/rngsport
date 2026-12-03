@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import LocalizedLink from "../components/LocalizedLink";
 import { Check, Clock } from "lucide-react";
 import api from "../lib/api";
+import { isAnalyticsLoaded, trackEvent } from "../lib/analytics";
 import SEO from "../components/SEO";
 import AccountClaimCard, { type AccountInfo } from "../components/AccountClaimCard";
 import { useCart } from "../context/CartContext";
@@ -32,6 +33,30 @@ interface OrderData {
 // Ödemesi alınmış sayılan durumlar (teslim edilen sipariş de ödenmiştir)
 const PAID_STATUSES = ["PAID", "DELIVERED"];
 
+// Google Analytics satın alma dönüşümü (izin verilmişse). Sayfa yenilenince ya da linkle tekrar açılınca
+// aynı sipariş iki kez sayılmasın diye gönderilen sipariş kimlikleri tarayıcıda tutulur. Kişisel veri yok.
+const trackPurchase = (order: OrderData) => {
+  if (!isAnalyticsLoaded()) return; // izin yok: gönderilmedi sayılmasın
+  const key = "ga-purchases";
+  try {
+    const sent: string[] = JSON.parse(localStorage.getItem(key) || "[]");
+    if (sent.includes(order.id)) return;
+    localStorage.setItem(key, JSON.stringify([...sent, order.id].slice(-20)));
+  } catch {
+    // depolama kapalı: GA aynı transaction_id'yi zaten tek sayar
+  }
+  trackEvent("purchase", {
+    transaction_id: order.id,
+    currency: "TRY",
+    value: order.totalPrice,
+    items: order.items.map((item) => ({
+      item_name: item.package.name,
+      quantity: item.quantity,
+      item_variant: `${item.seriesCount} seri${item.priority ? " öncelikli" : ""}`,
+    })),
+  });
+};
+
 const OrderSuccessPage = () => {
   const [searchParams] = useSearchParams();
   const orderId = searchParams.get("id");
@@ -48,6 +73,7 @@ const OrderSuccessPage = () => {
           setOrder(data);
           // Sepet ödeme sayfasına giderken korunur; ödeme kesinleşince boşaltılır
           if (data.status === "PAID") clearCart();
+          if (PAID_STATUSES.includes(data.status)) trackPurchase(data);
           setLoading(false);
         })
         .catch(() => setLoading(false));

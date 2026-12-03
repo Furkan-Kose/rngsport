@@ -198,15 +198,35 @@ const GizlilikPolitikasi = () => {
                 <span className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
                   <Cookie className="w-4 h-4" />
                 </span>
-                4. Çerez (Cookie) Kullanımı
+                4. Çerezler ve Ziyaret İstatistikleri
               </h3>
+              <p className="text-zinc-300 leading-relaxed mb-4">
+                <strong className="text-zinc-100">Zorunlu çerezler ve tarayıcı kayıtları:</strong>{" "}
+                Giriş yaptığınızda oturumunuzu güvenli şekilde açık tutan çerez ile sepetiniz ve dil
+                tercihiniz gibi tarayıcınızda saklanan bilgiler sitenin çalışması için gereklidir.
+                Bunlar reklam ya da takip amacıyla kullanılmaz ve izninize bağlı değildir.
+              </p>
+              <p className="text-zinc-300 leading-relaxed mb-4">
+                <strong className="text-zinc-100">Cloudflare Web Analytics:</strong>{" "}
+                Siteye kaç kişinin geldiğini ve hangi sayfaların görüntülendiğini ölçmek için çerez
+                kullanmayan ve kişisel veri toplamayan Cloudflare Web Analytics kullanılır. Yalnızca
+                görüntülenen sayfa, gelinen site, ülke ve cihaz türü gibi toplu bilgiler kaydedilir; sizi
+                tanımlayan bir bilgi tutulmaz.
+              </p>
+              <p className="text-zinc-300 leading-relaxed mb-4">
+                <strong className="text-zinc-100">Google Analytics (yalnızca izninizle):</strong>{" "}
+                Sayfanın altındaki çerez penceresinde "Kabul et"i seçerseniz Google Analytics çalışır.
+                Hangi sayfaların ziyaret edildiğini, sitenin nasıl kullanıldığını ve rezervasyon ya da
+                ödeme gibi işlemlerin tamamlanıp tamamlanmadığını ölçmek için çerez kullanır. Adınız,
+                e-posta adresiniz ve telefon numaranız Google'a gönderilmez; Google sinyalleri ve reklam
+                kişiselleştirmesi kapalıdır. Bu bilgiler, açık rızanıza dayanarak Google'ın yurt dışındaki
+                sunucularına aktarılır ve en fazla 14 ay saklanır.
+              </p>
               <p className="text-zinc-300 leading-relaxed">
-                Sitemiz, kullanıcı deneyimini iyileştirmek ve sitenin verimli
-                çalışmasını sağlamak amacıyla çerezler (cookies) kullanmaktadır.
-                Bu çerezler, kişisel verilerinizi toplamak için değil, oturum
-                sürekliliğini sağlamak (örneğin sepetinizdeki ürünlerin
-                hatırlanması) için kullanılır. Tarayıcı ayarlarınızdan çerez
-                kullanımını dilediğiniz zaman engelleyebilirsiniz.
+                <strong className="text-zinc-100">Tercihiniz:</strong>{" "}
+                "Reddet"i seçerseniz Google Analytics hiç çalışmaz. Kararınızı sayfanın en altındaki
+                "Çerez tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz. Ayrıca tarayıcı
+                ayarlarınızdan çerezleri silebilir veya engelleyebilirsiniz.
               </p>
             </section>
 
@@ -266,7 +286,7 @@ const GizlilikPolitikasi = () => {
               <p className="text-zinc-400 text-sm text-center">
                 Bu politika, müşterilerimizin güvenliği için hazırlanmıştır.
                 <br />
-                Son güncelleme: Ocak 2026
+                Son güncelleme: Aralık 2026
               </p>
             </div>
           </div>

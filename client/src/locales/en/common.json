@@ -1,4 +1,12 @@
 {
+  "cookies": {
+    "label": "Cookie consent",
+    "text": "We'd like to collect visit statistics with Google Analytics to improve the site. This uses cookies; if you decline, the site works just the same.",
+    "accept": "Accept",
+    "reject": "Decline",
+    "policy": "Privacy policy",
+    "settings": "Cookie preferences"
+  },
   "nav": {
     "sportService": "Sports Photography",
     "blog": "Blog",

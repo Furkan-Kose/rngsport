@@ -154,6 +154,15 @@ const KvkkMetni = () => {
                   </li>
                 </ul>
               </div>
+
+              <p className="text-zinc-300 leading-relaxed mt-6">
+                Ayrıca web sitemizi ziyaret ettiğinizde, <strong className="text-zinc-100">yalnızca çerez
+                penceresinde izin vermeniz halinde</strong>, sitenin geliştirilmesi amacıyla site kullanım
+                bilgileriniz (görüntülenen sayfalar, cihaz ve tarayıcı türü, yaklaşık konum) Google
+                Analytics ile işlenir. Bu bilgiler adınızla, e-posta adresinizle veya telefon numaranızla
+                ilişkilendirilmez. Ayrıntılar Gizlilik Politikamızın "Çerezler ve Ziyaret İstatistikleri"
+                bölümündedir.
+              </p>
             </section>
 
             {/* Section 3 */}
@@ -171,6 +180,11 @@ const KvkkMetni = () => {
                 paylaşılabilir, iş ortakları ve yetkili mercilerle Kanun'un{" "}
                 <strong className="text-zinc-100">8. ve 9. maddelerine</strong>{" "}
                 uygun olarak paylaşılabilir.
+              </p>
+              <p className="text-zinc-300 leading-relaxed mt-4">
+                Site kullanım bilgileri, yalnızca açık rızanız (çerez izni) ile, ölçüm hizmeti sağlayıcısı
+                Google'a (Google Analytics) yurt dışında aktarılır. İzninizi sitenin en altındaki "Çerez
+                tercihleri" bağlantısından istediğiniz zaman geri alabilirsiniz.
               </p>
             </section>
 

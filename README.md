@@ -201,6 +201,7 @@ Fotoğraf/video paketlerinden **tamamen ayrı** bir mağaza. Sporcunun pozundan 
 - **Yarışmalar** (ana sayfa takvimi, rezervasyona açma) ve **Ödül törenleri** (tören oluşturma, sürükle-bırak toplu yükleme). Her ikisi de çeviri sekmeli.
 - **Blog:** Yazı ekleme ve düzenleme (paragraf, ara başlık, liste ve görsel blokları), yayına alma, sitedeki sırayı değiştirme.
 - **Ziyaretçiler:** Çerezsiz ziyaretçi istatistiği (Cloudflare Web Analytics): ziyaret ve sayfa görüntüleme, günlük grafik, en çok bakılan sayfalar, gelinen kaynaklar, ülke, cihaz ve dil.
+- **Google Analytics:** Ziyaretçi açık izin verirse yüklenir (KVKK çerez onayı; Kabul / Reddet eşit, footer'dan değiştirilebilir); sayfa görüntüleme, rezervasyon ve satın alma dönüşümleri. Panelde Ziyaretçiler → Google Analytics sekmesi (kullanıcı, oturum süresi, dönüşümler, kanal, şehir, anlık ziyaretçi).
 - **Kullanıcılar:**
   - Müşteri listesi ve müşteri detayı. Listede **son indirme** tarihi görünür; galerisi yüklenip hiç indirmeyenler hemen fark edilir.
   - Müşteriye özel galeri yükleme (fotoğraf ≤50 MB, video ≤1 GB, sayı sınırı yok, tarayıcıdan doğrudan R2'ye):

@@ -13,7 +13,7 @@ import {
   changePassword,
   claimAccount,
 } from "../controllers/auth.controller.js";
-import { authMiddleware } from "../middleware/authMiddleware.js";
+import { authMiddleware, optionalAuth } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -53,7 +53,9 @@ const forgotLimiter = limiter({ limit: 5, keyGenerator: perAccountKey("email") }
 router.post("/login", ipLimiter, loginLimiter, login);
 router.post("/register", ipLimiter, register);
 router.post("/logout", logout);
-router.get("/me", authMiddleware, getMe);
+// Oturum kontrolü: giriş yoksa (ya da token geçersizse) 401 değil 200 { user: null }. Site her açılışta
+// bunu sorar; 401 her misafirin tarayıcı konsoluna hata yazıyordu (Lighthouse "Best practices").
+router.get("/me", optionalAuth, getMe);
 // Profil düzenleme (e-posta/rol/şifre hariç)
 router.patch("/me", authMiddleware, updateMe);
 

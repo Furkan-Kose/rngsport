@@ -100,9 +100,12 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
           ],
         },
         {
-          title: "4. Use of Cookies",
+          title: "4. Cookies and Visit Statistics",
           blocks: [
-            { type: "p", text: "Our site uses cookies to improve the user experience and ensure the site works efficiently. These cookies are used not to collect your personal data but to maintain session continuity (for example, remembering the items in your cart). You can block cookies at any time in your browser settings." },
+            { type: "p", text: "**Essential cookies and browser storage:** The cookie that keeps you securely signed in, and information stored in your browser such as your cart and language preference, are required for the site to work. They are not used for advertising or tracking and do not depend on your consent." },
+            { type: "p", text: "**Cloudflare Web Analytics:** To measure how many people visit the site and which pages are viewed, we use Cloudflare Web Analytics, which uses no cookies and collects no personal data. Only aggregate information such as the page viewed, the referring site, country and device type is recorded; nothing that identifies you is kept." },
+            { type: "p", text: "**Google Analytics (only with your consent):** If you choose \"Accept\" in the cookie notice at the bottom of the page, Google Analytics runs. It uses cookies to measure which pages are visited, how the site is used and whether actions such as a booking or payment are completed. Your name, email address and phone number are not sent to Google; Google signals and ad personalisation are turned off. Based on your explicit consent, this information is transferred to Google's servers abroad and kept for up to 14 months." },
+            { type: "p", text: "**Your choice:** If you choose \"Decline\", Google Analytics does not run at all. You can change your decision at any time with the \"Cookie preferences\" link at the very bottom of the page, and you can delete or block cookies in your browser settings." },
           ],
         },
         {
@@ -121,7 +124,7 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
           ],
         },
       ],
-      footer: ["This policy has been prepared for the security of our customers.", "Last updated: January 2026"],
+      footer: ["This policy has been prepared for the security of our customers.", "Last updated: December 2026"],
     },
     kvkk: {
       seoTitle: "KVKK Privacy Notice",
@@ -158,12 +161,14 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
                 "Creating a customer account in your name with the email address you provide during booking/ordering, so that purchased photos and videos can be delivered only to the person concerned, and storing your files in this private gallery",
               ],
             },
+            { type: "p", text: "In addition, when you visit our website, **only if you give permission in the cookie notice**, your site usage information (pages viewed, device and browser type, approximate location) is processed with Google Analytics to improve the site. This information is not linked to your name, email address or phone number. Details are in the \"Cookies and Visit Statistics\" section of our Privacy Policy." },
           ],
         },
         {
           title: "3. Transfer of Personal Data",
           blocks: [
             { type: "p", text: "The visual and audio recordings obtained may be shared publicly on the social media accounts of RNG Sport and Range Media for the promotion of the event, the encouragement of the sport and the performance of the service, and may be shared with business partners and competent authorities in accordance with **Articles 8 and 9** of the Law." },
+            { type: "p", text: "Site usage information is transferred abroad to Google (Google Analytics), the measurement service provider, only with your explicit consent (cookie permission). You can withdraw your permission at any time with the \"Cookie preferences\" link at the bottom of the site." },
           ],
         },
         {
@@ -420,9 +425,12 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
           ],
         },
         {
-          title: "4. Использование cookie",
+          title: "4. Cookie и статистика посещений",
           blocks: [
-            { type: "p", text: "Наш сайт использует файлы cookie для улучшения работы и удобства пользователей. Они применяются не для сбора персональных данных, а для поддержания сеанса (например, чтобы запоминать товары в корзине). Вы можете в любой момент заблокировать cookie в настройках браузера." },
+            { type: "p", text: "**Обязательные cookie и данные в браузере:** cookie, который сохраняет ваш вход в аккаунт, а также сведения в браузере, например корзина и выбранный язык, необходимы для работы сайта. Они не используются для рекламы или отслеживания и не зависят от вашего согласия." },
+            { type: "p", text: "**Cloudflare Web Analytics:** чтобы знать, сколько людей посещают сайт и какие страницы просматривают, мы используем Cloudflare Web Analytics — сервис без cookie, который не собирает персональные данные. Записываются только обобщённые сведения: просмотренная страница, сайт-источник, страна и тип устройства; ничего, что позволяет вас идентифицировать." },
+            { type: "p", text: "**Google Analytics (только с вашего согласия):** если в окне cookie внизу страницы вы выберете «Принять», включается Google Analytics. Он использует cookie, чтобы измерять, какие страницы посещают, как используется сайт и завершаются ли бронирование или оплата. Ваше имя, адрес эл. почты и номер телефона в Google не передаются; сигналы Google и персонализация рекламы отключены. На основании вашего явного согласия эти данные передаются на серверы Google за рубежом и хранятся не более 14 месяцев." },
+            { type: "p", text: "**Ваш выбор:** если вы выберете «Отклонить», Google Analytics не включается. Изменить решение можно в любой момент по ссылке «Настройки cookie» в самом низу страницы; кроме того, cookie можно удалить или заблокировать в настройках браузера." },
           ],
         },
         {
@@ -441,7 +449,7 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
           ],
         },
       ],
-      footer: ["Эта политика подготовлена для обеспечения безопасности наших клиентов.", "Последнее обновление: январь 2026"],
+      footer: ["Эта политика подготовлена для обеспечения безопасности наших клиентов.", "Последнее обновление: декабрь 2026"],
     },
     kvkk: {
       seoTitle: "Уведомление KVKK",
@@ -478,12 +486,14 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
                 "Создание на ваше имя клиентского аккаунта по эл. почте, указанной при бронировании/заказе, чтобы купленные фото и видео были доступны только соответствующему лицу, и хранение материалов в этой личной галерее",
               ],
             },
+            { type: "p", text: "Кроме того, при посещении нашего сайта, **только если вы дадите разрешение в окне cookie**, сведения об использовании сайта (просмотренные страницы, тип устройства и браузера, примерное местоположение) обрабатываются с помощью Google Analytics для улучшения сайта. Эти сведения не связываются с вашим именем, адресом эл. почты или номером телефона. Подробнее — в разделе «Cookie и статистика посещений» Политики конфиденциальности." },
           ],
         },
         {
           title: "3. Передача персональных данных",
           blocks: [
             { type: "p", text: "Полученные визуальные и аудиозаписи могут публиковаться в соцсетях RNG Sport и Range Media в целях продвижения мероприятия, популяризации спорта и оказания услуги, а также передаваться деловым партнёрам и компетентным органам в соответствии со **статьями 8 и 9** Закона." },
+            { type: "p", text: "Сведения об использовании сайта передаются за рубеж компании Google (Google Analytics), поставщику услуги измерения, только с вашего явного согласия (разрешение на cookie). Отозвать разрешение можно в любой момент по ссылке «Настройки cookie» внизу сайта." },
           ],
         },
         {

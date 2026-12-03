@@ -1,0 +1,39 @@
+# RNG Sport
+
+> RNG Sport, İstanbul merkezli bir spor fotoğrafçılığı ajansıdır. Başta ritmik cimnastik olmak üzere spor yarışmalarında sporcuların performanslarını fotoğraf ve videoyla çeker; dosyaları her sporcunun kişisel galerisine teslim eder. Site Türkçe, İngilizce ve Rusça yayındadır.
+>
+> RNG Sport is an Istanbul-based sports photography agency focused on rhythmic gymnastics competitions: photos, full-routine videos and reels of every athlete, delivered to a private online gallery. The site is available in Turkish, English and Russian.
+
+Velilerin ve sporcuların yaptığı iş: paket seçmek, yarışma için rezervasyon yapmak (ödeme yarışma günü stantta) ya da online ödemek, çekimden sonra dosyalarını kişisel galeriden indirmek. Organizatörler çekim planı için WhatsApp'tan iletişime geçer.
+
+## Hizmetler
+
+- [Ritmik cimnastik fotoğrafçılığı ve video çekimi](https://rngsport.com/ritmik-cimnastik-fotografciligi): yarışmada her seri için fotoğraf, tam rutin video, reels; nasıl çalıştığı ve sık sorulan sorular
+- [Spor fotoğrafçılığı ve video çekimi](https://rngsport.com/spor-fotografciligi): spor organizasyonları, turnuvalar ve kulüpler için çekim
+- [Paketler ve fiyatlar](https://rngsport.com/paketler): fotoğraf, video, reels ve Full Event paketleri; seri sayısına göre fiyat
+- [Rezervasyon](https://rngsport.com/rezervasyon): rezervasyona açık yarışma için yer ayırtma
+
+## İçerik
+
+- [Blog](https://rngsport.com/blog): veliler için rehberler ve yarışmalardan kareler
+- [Ödül törenleri](https://rngsport.com/odul-torenleri): herkese açık ödül töreni fotoğraf galerileri
+- [Galeri](https://rngsport.com/galeri): yarışmalardan seçilmiş fotoğraf ve videolar
+- [Hakkımızda](https://rngsport.com/hakkimizda): ekip ve çalışma şekli
+
+## Diller
+
+- Türkçe: https://rngsport.com/
+- English: https://rngsport.com/en
+- Русский: https://rngsport.com/ru
+
+## İletişim
+
+- WhatsApp / telefon: +90 551 221 76 35
+- E-posta: range.media0@gmail.com
+- Instagram: https://www.instagram.com/range.media
+
+## Optional
+
+- [Site haritası](https://rngsport.com/sitemap.xml): bütün sayfalar, üç dilde
+- [Gizlilik politikası](https://rngsport.com/gizlilik-ve-guvenlik-politikasi)
+- [İptal ve iade koşulları](https://rngsport.com/iptal-ve-iade-kosullari)

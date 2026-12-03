@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import LocalizedLink from "./LocalizedLink";
 import WhatsAppIcon from "./ui/WhatsAppIcon";
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY, whatsappUrl } from "../lib/contact";
+import { analyticsAvailable, openConsentSettings } from "../lib/analytics";
 
 const linkClass = "text-zinc-400 hover:text-emerald-400 transition-colors";
 
@@ -116,6 +117,14 @@ const Footer = () => {
                 </LocalizedLink>
               </li>
             ))}
+            {/* Çerez (Google Analytics) tercihini değiştirme; GA yoksa gösterilmez */}
+            {analyticsAvailable() && (
+              <li>
+                <button type="button" onClick={openConsentSettings} className={linkClass}>
+                  {t("common.cookies.settings")}
+                </button>
+              </li>
+            )}
           </ul>
         </div>
 

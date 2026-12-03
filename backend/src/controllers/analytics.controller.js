@@ -1,6 +1,6 @@
-import prisma from "../lib/prisma.js";
 import { AppError } from "../utils/errors.js";
 import { env } from "../utils/env.js";
+import { countryLabel, loadTitles, pageLabel, splitLang } from "../utils/sitePages.js";
 
 /**
  * GET /api/admin/analytics?days=7|30|90 — panelin "Ziyaretçiler" sayfası.
@@ -43,68 +43,6 @@ const QUERY = `query($account: String!, $current: AccountRumPageloadEventsAdapti
 // Türkçeleştirme
 // ---------------------------------------------------------------------------
 
-const PAGE_LABELS = {
-  "": "Ana sayfa",
-  paketler: "Paketler",
-  rezervasyon: "Rezervasyon",
-  "odul-torenleri": "Ödül törenleri",
-  urunler: "Ürünler",
-  galeri: "Galeri",
-  hakkimizda: "Hakkımızda",
-  blog: "Blog",
-  "ritmik-cimnastik-fotografciligi": "Ritmik cimnastik fotoğrafçılığı",
-  "spor-fotografciligi": "Spor fotoğrafçılığı",
-  sepet: "Sepet",
-  giris: "Giriş",
-  kayit: "Kayıt ol",
-  "sifremi-unuttum": "Şifremi unuttum",
-  profil: "Profil",
-  galerim: "Galerim (müşteri galerisi)",
-  "siparis-basarili": "Ödeme başarılı",
-  "siparis-basarisiz": "Ödeme başarısız",
-  "kvkk-aydinlatma-metni": "KVKK aydınlatma metni",
-  "mesafeli-satis-sozlesmesi": "Mesafeli satış sözleşmesi",
-  "iptal-ve-iade-kosullari": "İptal ve iade koşulları",
-  "gizlilik-ve-guvenlik-politikasi": "Gizlilik politikası",
-};
-
-// Dil öneki ayrılır: "/en/paketler" → { lang: "en", path: "/paketler" }
-const splitLang = (rawPath) => {
-  const path = (rawPath || "/").replace(/\/+$/, "") || "/";
-  const m = path.match(/^\/(en|ru)(\/.*)?$/);
-  return m ? { lang: m[1], path: m[2] || "/" } : { lang: "tr", path };
-};
-
-// Blog yazısı, ödül töreni ve ürün adları veritabanından (sayfa listesinde adresi değil adı görünsün)
-const loadTitles = async () => {
-  const safe = (promise) => promise.catch(() => []);
-  const [posts, ceremonies, products] = await Promise.all([
-    safe(prisma.blogPost.findMany({ select: { slug: true, title: true } })),
-    safe(prisma.awardCeremony.findMany({ select: { slug: true, title: true } })),
-    safe(prisma.shopProduct.findMany({ select: { slug: true, name: true } })),
-  ]);
-  return {
-    blog: new Map(posts.map((p) => [p.slug, p.title])),
-    "odul-torenleri": new Map(ceremonies.map((c) => [c.slug, c.title])),
-    urunler: new Map(products.map((p) => [p.slug, p.name])),
-  };
-};
-
-const DETAIL_PREFIX = { blog: "Blog", "odul-torenleri": "Ödül töreni", urunler: "Ürün" };
-
-const pageLabel = (path, titles) => {
-  const parts = path.split("/").filter(Boolean);
-  if (parts.length <= 1) return PAGE_LABELS[parts[0] ?? ""] ?? path;
-  const [section, slug, rest] = parts;
-  if (DETAIL_PREFIX[section]) {
-    const name = titles[section]?.get(slug);
-    const base = `${DETAIL_PREFIX[section]}: ${name ?? slug}`;
-    return section === "urunler" && rest === "siparis" ? `${base} (sipariş)` : base;
-  }
-  if (section === "urun-siparisi") return "Ürün siparişi";
-  return path;
-};
-
 // Gelinen site → anlaşılır kaynak adı
 const SOURCES = [
   [/(^|\.)google\./, "Google"],
@@ -130,22 +68,30 @@ const sourceLabel = (host) => {
   return host.replace(/^www\./, "");
 };
 
-let regionNames;
-try {
-  regionNames = new Intl.DisplayNames(["tr"], { type: "region" });
-} catch {
-  regionNames = null;
-}
-const countryLabel = (code) => {
-  if (!code || code === "XX" || code === "T1") return "Bilinmiyor";
-  try {
-    return regionNames?.of(code) ?? code;
-  } catch {
-    return code;
-  }
-};
 
 const DEVICE_LABELS = { desktop: "Masaüstü", mobile: "Telefon", tablet: "Tablet" };
+
+// Cloudflare'in teknik adları → bilinen ürün adları (telefon / masaüstü ayrımı "Cihaz" listesinde zaten var)
+const BROWSER_LABELS = {
+  ChromeMobile: "Chrome",
+  "Chrome Mobile": "Chrome",
+  "Chrome Mobile iOS": "Chrome",
+  ChromeMobileIOS: "Chrome",
+  MobileSafari: "Safari",
+  "Mobile Safari": "Safari",
+  "Mobile Safari UI/WKWebView": "Safari (uygulama içi)",
+  FirefoxMobile: "Firefox",
+  "Firefox Mobile": "Firefox",
+  "Firefox iOS": "Firefox",
+  EdgeMobile: "Edge",
+  "Edge Mobile": "Edge",
+  SamsungInternet: "Samsung Internet",
+  YandexBrowser: "Yandex Browser",
+  Unknown: "Bilinmiyor",
+};
+const OS_LABELS = { MacOSX: "macOS", "Mac OS X": "macOS", ChromeOS: "ChromeOS", Unknown: "Bilinmiyor" };
+const browserLabel = (name) => (name ? BROWSER_LABELS[name] ?? name : "Diğer");
+const osLabel = (name) => (name ? OS_LABELS[name] ?? name : "Diğer");
 
 // ---------------------------------------------------------------------------
 
@@ -175,7 +121,13 @@ const filterFor = (from, to) => ({
   date_leq: day(to),
   requestHost: SITE_HOST,
   bot: 0,
-  AND: EXCLUDED_PATHS.flatMap((p) => [{ requestPath_neq: p }, { requestPath_notlike: `${p}/%` }]),
+  AND: [
+    ...EXCLUDED_PATHS.flatMap((p) => [{ requestPath_neq: p }, { requestPath_notlike: `${p}/%` }]),
+    // Tarayıcısı VE işletim sistemi tanınmayan yüklemeler otomatik: çok noktadan test araçları (aynı dakikada
+    // 5-6 ülkeden ana sayfa) ve sitemap'i saatte bir sayfa dolaşan botlar. Cloudflare bunları `bot` saymıyor;
+    // gerçek ziyaretlerde (Chrome/Windows, Safari/iOS, Chrome/Android) ikisi de biliniyor.
+    { OR: [{ userAgentBrowser_neq: "Unknown" }, { userAgentOS_neq: "Unknown" }] },
+  ],
 });
 
 // "X'e göre grupla, aynı etiketleri topla, en büyükten sırala"
@@ -273,8 +225,8 @@ const fetchFromCloudflare = async (days) => {
     ),
     countries: tally(data.countries ?? [], (r) => countryLabel(r.dimensions.countryName), (r) => r.sum?.visits ?? 0, 12),
     devices: tally(data.devices ?? [], (r) => DEVICE_LABELS[r.dimensions.deviceType] ?? r.dimensions.deviceType ?? "Diğer", (r) => r.sum?.visits ?? 0, 5),
-    browsers: tally(data.browsers ?? [], (r) => r.dimensions.userAgentBrowser || "Diğer", (r) => r.sum?.visits ?? 0, 8),
-    systems: tally(data.systems ?? [], (r) => r.dimensions.userAgentOS || "Diğer", (r) => r.sum?.visits ?? 0, 8),
+    browsers: tally(data.browsers ?? [], (r) => browserLabel(r.dimensions.userAgentBrowser), (r) => r.sum?.visits ?? 0, 8),
+    systems: tally(data.systems ?? [], (r) => osLabel(r.dimensions.userAgentOS), (r) => r.sum?.visits ?? 0, 8),
     updatedAt: new Date().toISOString(),
   };
 };

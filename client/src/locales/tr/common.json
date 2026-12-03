@@ -1,4 +1,12 @@
 {
+  "cookies": {
+    "label": "Çerez izni",
+    "text": "Siteyi geliştirmek için Google Analytics ile ziyaret istatistiği toplamak istiyoruz. Bunun için çerez kullanılır; izin vermezseniz site aynen çalışır.",
+    "accept": "Kabul et",
+    "reject": "Reddet",
+    "policy": "Gizlilik politikası",
+    "settings": "Çerez tercihleri"
+  },
   "nav": {
     "sportService": "Spor Fotoğrafçılığı",
     "blog": "Blog",

@@ -62,8 +62,10 @@ body {
 
 /* Altta sabit bir çubuk açıkken (seçim çubuğu, sepet özeti) WhatsApp düğmesi üstüne
    binmesin: çubuk lib/bottomBar.ts ile body'ye işaret koyar. */
+/* Alttaki çubuk/kart açıkken WhatsApp düğmesi üstüne kayar. Yüksekliği değişen kart (çerez onayı)
+   kendi yüksekliğini --bottom-bar-h'ye yazar; yazmayan çubuklarda eskisi gibi 6rem. */
 body[data-bottom-bar] .wp-float {
-  bottom: 6rem;
+  bottom: calc(var(--bottom-bar-h, 5rem) + 1rem);
 }
 
 /* Arka plan gibi duran video: dort kenar da section rengine eriyor (md+).

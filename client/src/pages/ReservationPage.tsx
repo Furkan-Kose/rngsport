@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import LocalizedLink from "../components/LocalizedLink";
 import { useLocalizedNavigate } from "../lib/localePath";
 import api from "../lib/api";
+import { trackEvent } from "../lib/analytics";
 import { toast } from "react-toastify";
 import { useAuth } from "../context/AuthContext";
 import SEO from "../components/SEO";
@@ -443,6 +444,8 @@ const ReservationPage = () => {
         total: data.reservation.totalPrice ?? discountedTotal,
         account: data.account,
       });
+      // Google Analytics dönüşümü (izin verilmişse); kişisel veri gönderilmez
+      trackEvent("generate_lead", { currency: "TRY", value: data.reservation.totalPrice ?? discountedTotal });
       window.scrollTo({ top: 0 });
     } catch (err) {
       const message = (err as { response?: { data?: { message?: string } } }).response?.data?.message;
