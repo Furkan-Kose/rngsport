@@ -79,6 +79,11 @@ const ShopOrderCard = ({ order, expanded = false }: { order: ShopOrder; expanded
           <p className="text-sm text-zinc-400 mt-1">
             {formatTL(order.totalPrice)} · {formatDate(order.createdAt)}
           </p>
+          {order.couponCode && order.discountAmount ? (
+            <p className="text-sm text-emerald-400 mt-0.5">
+              {t("pages.shop.checkout.coupon.discount", { code: order.couponCode })}: −{formatTL(order.discountAmount)}
+            </p>
+          ) : null}
         </div>
       </div>
 

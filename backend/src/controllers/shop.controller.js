@@ -10,6 +10,7 @@ import { Iyzipay, iyzicoDate, iyzicoLocale, initializeCheckout, retrieveCheckout
 import { sendShopOrderPaidEmail, sendShopOrderStatusEmail } from "../lib/mail.js";
 import { APPARATUSES } from "../utils/apparatuses.js";
 import { buildXlsx, columnList, pickColumns, sendXlsx, shopOrderColumns } from "../utils/excel.js";
+import { couponUsage, evaluateCoupon, normalizeCode, sanitizeCoupon, toTrDay } from "../utils/shopCoupons.js";
 
 // Mağaza: kişiye özel ürünler. Paket siparişlerinden (Order) tamamen ayrı tablolar,
 // ayrı iyzico dönüşü (/api/shop/payment/callback); sadakat puanı ve çekim listesi yok.
@@ -257,6 +258,9 @@ const formatOrder = (o) => ({
   unitPrice: o.unitPrice,
   quantity: o.quantity,
   totalPrice: o.totalPrice,
+  subtotal: o.subtotal ?? null,
+  discountAmount: o.discountAmount ?? null,
+  couponCode: o.couponCode ?? null,
   personalization: o.personalization,
   fieldLabels: o.fieldLabels ?? {},
   selection: formatSelection(o.selection),
@@ -284,8 +288,12 @@ export const createOrder = async (req, res) => {
   const selection = validateSelection(product, req.body?.selection);
   const { values, labels } = validatePersonalization(product, req.body?.personalization);
   const shipping = validateShipping(req.body?.shipping);
-  // Fiyat her zaman DB'den; istemciden gelen tutar yok sayılır
-  const totalPrice = Math.round(product.price * quantity * 100) / 100;
+  // Fiyat ve kupon indirimi her zaman sunucuda; istemciden gelen tutar yok sayılır
+  const subtotal = Math.round(product.price * quantity * 100) / 100;
+  const coupon = normalizeCode(req.body?.couponCode)
+    ? await evaluateCoupon({ code: req.body.couponCode, product, subtotal, userId: req.user.id })
+    : null;
+  const totalPrice = coupon ? coupon.total : subtotal;
 
   const order = await prisma.shopOrder.create({
     data: {
@@ -296,6 +304,12 @@ export const createOrder = async (req, res) => {
       unitPrice: product.price,
       quantity,
       totalPrice,
+      ...(coupon && {
+        subtotal,
+        discountAmount: coupon.discountAmount,
+        couponId: coupon.coupon.id,
+        couponCode: coupon.coupon.code,
+      }),
       personalization: values,
       fieldLabels: labels,
       ...(selection && { selection }),
@@ -358,6 +372,18 @@ const splitName = (fullName) => {
 export const startCheckout = async (req, res) => {
   const order = await findOwnOrder(req);
   if (!UNPAID_STATUSES.includes(order.status)) throw new AppError("Bu sipariş için ödeme yapılamaz", 400);
+  // Kuponlu sipariş: ödeme anında kupon hâlâ geçerli mi (süre, limit, kişi başı)? Tutar siparişte sabit kalır.
+  if (order.couponCode) {
+    const coupon = order.couponId ? await prisma.shopCoupon.findUnique({ where: { id: order.couponId } }) : null;
+    const product = order.productId ? { id: order.productId } : null;
+    try {
+      if (!coupon || !product) throw new AppError("", 400);
+      await evaluateCoupon({ coupon, product, subtotal: order.subtotal ?? order.totalPrice, userId: req.user.id });
+    } catch (err) {
+      if (!err.isAppError) throw err;
+      throw new AppError("Kupon artık geçerli değil, lütfen siparişi yeniden oluşturun", 400);
+    }
+  }
 
   const user = await prisma.user.findUnique({ where: { id: req.user.id }, select: { email: true, createdAt: true } });
   if (!user?.email) throw new AppError("Ödeme için hesabınızda e-posta adresi olmalı", 400);
@@ -832,4 +858,84 @@ export const deleteOrderAdmin = async (req, res) => {
   }
   await prisma.shopOrder.delete({ where: { id: order.id } });
   res.json({ message: "Sipariş silindi" });
+};
+
+// ---------------------------------------------------------------------------
+// Kupon kodları
+// ---------------------------------------------------------------------------
+
+// Müşteri: sipariş sayfasında "Uygula". Asıl hesap createOrder'da yeniden yapılır.
+export const checkCoupon = async (req, res) => {
+  const product = await prisma.shopProduct.findUnique({ where: { slug: String(req.body?.productSlug ?? "") } });
+  if (!product || !isPurchasable(product)) throw new AppError("Bu ürün şu an satışta değil", 400);
+  const quantity = Math.min(MAX_QUANTITY, Math.max(1, parseInt(req.body?.quantity) || 1));
+  const subtotal = Math.round(product.price * quantity * 100) / 100;
+  const { coupon, discountAmount, total } = await evaluateCoupon({
+    code: req.body?.code,
+    product,
+    subtotal,
+    userId: req.user.id,
+  });
+  res.json({ code: coupon.code, discountAmount, subtotal, total });
+};
+
+const formatCoupon = (c, usage) => ({
+  id: c.id,
+  code: c.code,
+  note: c.note,
+  discountType: c.discountType,
+  value: c.value,
+  productIds: c.productIds,
+  minTotal: c.minTotal,
+  maxUses: c.maxUses,
+  perUserOnce: c.perUserOnce,
+  startsAt: toTrDay(c.startsAt),
+  endsAt: toTrDay(c.endsAt),
+  isActive: c.isActive,
+  expired: Boolean(c.endsAt && c.endsAt < new Date()),
+  uses: usage?.uses ?? 0,
+  discountTotal: usage?.discount ?? 0,
+  revenue: usage?.revenue ?? 0,
+  createdAt: c.createdAt,
+});
+
+const COUPON_ERRORS = { notFound: "Kupon bulunamadı", duplicate: "Bu kupon kodu zaten var" };
+
+export const listCouponsAdmin = async (req, res) => {
+  const [coupons, usage, products] = await Promise.all([
+    prisma.shopCoupon.findMany({ orderBy: { createdAt: "desc" } }),
+    couponUsage(),
+    prisma.shopProduct.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }], select: { id: true, name: true, slug: true, price: true, isActive: true } }),
+  ]);
+  res.json({ coupons: coupons.map((c) => formatCoupon(c, usage.get(c.id))), products });
+};
+
+export const createCoupon = async (req, res) => {
+  const coupon = await prisma.shopCoupon.create({ data: sanitizeCoupon(req.body) }).catch(rethrowPrismaError(COUPON_ERRORS));
+  res.status(201).json({ message: "Kupon oluşturuldu", coupon: formatCoupon(coupon) });
+};
+
+export const updateCoupon = async (req, res) => {
+  const id = String(req.params.id);
+  // Yalnızca aktif/pasif anahtarı (listeden tek tık)
+  const data = Object.keys(req.body ?? {}).length === 1 && "isActive" in req.body
+    ? { isActive: Boolean(req.body.isActive) }
+    : sanitizeCoupon(req.body);
+  const coupon = await prisma.shopCoupon.update({ where: { id }, data }).catch(rethrowPrismaError(COUPON_ERRORS));
+  res.json({ message: "Kupon güncellendi", coupon: formatCoupon(coupon, (await couponUsage()).get(id)) });
+};
+
+// Bir siparişte kullanılmış kupon silinmez (siparişlerde kod kopyası kalsa da rapor bozulmasın): pasif yapılır
+export const deleteCoupon = async (req, res) => {
+  const coupon = await prisma.shopCoupon.findUnique({
+    where: { id: String(req.params.id) },
+    include: { _count: { select: { orders: true } } },
+  });
+  if (!coupon) throw new AppError("Kupon bulunamadı", 404);
+  if (coupon._count.orders > 0) {
+    await prisma.shopCoupon.update({ where: { id: coupon.id }, data: { isActive: false } });
+    return res.json({ message: "Kupon siparişlerde kullanıldığı için silinmedi, pasif yapıldı", deactivated: true });
+  }
+  await prisma.shopCoupon.delete({ where: { id: coupon.id } });
+  res.json({ message: "Kupon silindi", deactivated: false });
 };

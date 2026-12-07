@@ -456,6 +456,16 @@
       "pay": "Proceed to payment · {{total}}",
       "secure": "Payment is made on iyzico's secure payment page",
       "genericError": "Something went wrong, please try again.",
+      "coupon": {
+        "toggle": "Have a coupon code?",
+        "label": "Coupon code",
+        "placeholder": "e.g. SUMMER10",
+        "apply": "Apply",
+        "applied": "Coupon applied",
+        "remove": "Remove coupon",
+        "subtotal": "Subtotal",
+        "discount": "Coupon discount ({{code}})"
+      },
       "steps": {
         "apparatus": "Apparatus",
         "pose": "Pose",

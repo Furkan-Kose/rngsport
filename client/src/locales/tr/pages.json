@@ -452,6 +452,16 @@
       "pay": "Ödemeye Geç · {{total}}",
       "secure": "Ödeme iyzico güvenli ödeme sayfasında yapılır",
       "genericError": "Bir hata oluştu, lütfen tekrar deneyin.",
+      "coupon": {
+        "toggle": "Kupon kodunuz var mı?",
+        "label": "Kupon kodu",
+        "placeholder": "Örn. YAZ10",
+        "apply": "Uygula",
+        "applied": "Kupon uygulandı",
+        "remove": "Kuponu kaldır",
+        "subtotal": "Ara toplam",
+        "discount": "Kupon indirimi ({{code}})"
+      },
       "steps": {
         "apparatus": "Alet",
         "pose": "Poz",

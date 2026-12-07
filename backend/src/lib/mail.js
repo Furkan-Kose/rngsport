@@ -537,6 +537,7 @@ const SHOP_TEXT = {
     apparatus: { top: "Top", cember: "Çember", kurdele: "Kurdele", labut: "Labut", ip: "İp", serbest: "Serbest" },
     quantity: "Adet",
     total: "Toplam",
+    coupon: (code) => `Kupon (${code})`,
     personalization: "Kişiselleştirme",
     address: "Teslimat adresi",
     tracking: "Kargo bilgisi",
@@ -565,6 +566,7 @@ const SHOP_TEXT = {
     apparatus: { top: "Ball", cember: "Hoop", kurdele: "Ribbon", labut: "Clubs", ip: "Rope", serbest: "Free" },
     quantity: "Quantity",
     total: "Total",
+    coupon: (code) => `Coupon (${code})`,
     personalization: "Personalisation",
     address: "Delivery address",
     tracking: "Shipping details",
@@ -593,6 +595,7 @@ const SHOP_TEXT = {
     apparatus: { top: "Мяч", cember: "Обруч", kurdele: "Лента", labut: "Булавы", ip: "Скакалка", serbest: "Без предмета" },
     quantity: "Количество",
     total: "Итого",
+    coupon: (code) => `Купон (${code})`,
     personalization: "Персонализация",
     address: "Адрес доставки",
     tracking: "Данные доставки",
@@ -619,6 +622,7 @@ const shopOrderDetails = (s, lang, order) => {
       ${shopRow(s.product, order.productName)}
       ${order.selection ? shopRow(s.selection, `${s.apparatus[order.selection.apparatus] || order.selection.apparatus} · ${s.pose(order.selection.poseNo)}${order.selection.poseLabel ? ` (${order.selection.poseLabel})` : ""}`) : ""}
       ${shopRow(s.quantity, order.quantity)}
+      ${order.couponCode && order.discountAmount ? shopRow(s.coupon(order.couponCode), `−₺${Number(order.discountAmount).toLocaleString(NUMBER_LOCALES[lang])}`) : ""}
       ${shopRow(s.total, `₺${Number(order.totalPrice).toLocaleString(NUMBER_LOCALES[lang])}`)}
     </table>
     ${personal ? `<p style="margin:16px 0 4px;font-weight:bold;color:#18181b;">${s.personalization}</p>

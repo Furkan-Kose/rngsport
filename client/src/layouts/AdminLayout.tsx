@@ -17,6 +17,7 @@ import {
   Search,
   Settings,
   ShoppingBag,
+  TicketPercent,
   ShoppingCart,
   Star,
   Trophy,
@@ -95,6 +96,7 @@ const NAV_GROUPS: { title: string | null; items: NavItem[] }[] = [
     items: [
       { name: "Paketler", path: "/admin/packages", icon: Package, roles: ADMIN_ONLY },
       { name: "Ürünler", path: "/admin/shop/products", icon: ShoppingBag, roles: ADMIN_ONLY },
+      { name: "Kuponlar", path: "/admin/shop/coupons", icon: TicketPercent, roles: ADMIN_ONLY },
       { name: "Sadakat", path: "/admin/loyalty", icon: Star, roles: ADMIN_ONLY },
       { name: "Ödül Törenleri", path: "/admin/award-ceremonies", icon: Award, roles: ADMIN_ONLY },
       { name: "Blog", path: "/admin/blog", icon: Newspaper, roles: ADMIN_ONLY },

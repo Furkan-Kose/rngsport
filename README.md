@@ -141,6 +141,7 @@ Fotoğraf/video paketlerinden **tamamen ayrı** bir mağaza. Sporcunun pozundan 
   - Siparişin kendi iyzico dönüş adresi vardır. Dönüşte sonuç token ile iyzico'dan yeniden okunur; ödenen tutar ve sepet kimliği doğrulanır.
   - Aynı dönüş iki kez gelirse e-posta tek kez gider.
   - Kargo fiyata dahildir. Ürün başına 1-5 adet sipariş verilebilir.
+- **Kupon kodları:** Panelden (Kuponlar) yüzde ya da tutar indirimli kodlar; ürün, tarih, kullanım limiti, kişi başı bir kez ve en az tutar kuralları. Kampanya linki (`?kupon=KOD`) kodu hazır getirir.
 - **Üretim ve kargo takibi:**
   - Sipariş durumları: Ödeme bekleniyor → Onaylandı → Üretimde → Kargoda → Teslim edildi.
   - Admin kargo bilgisini serbest metin olarak girer, müşteri profilindeki "Ürün Siparişlerim"de görür.

@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { useParams } from "react-router";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useParams, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Lock, Minus, PackageX, Plus, ShoppingBag } from "lucide-react";
 import LocalizedLink from "../components/LocalizedLink";
@@ -7,8 +7,16 @@ import SEO from "../components/SEO";
 import api from "../lib/api";
 import { useLocalizedPath } from "../lib/localePath";
 import { formatTL } from "../lib/loyalty";
-import { startShopCheckout, type ShippingInput, type ShopOrder, type ShopProduct } from "../lib/shop";
+import {
+  checkShopCoupon,
+  startShopCheckout,
+  type AppliedCoupon,
+  type ShippingInput,
+  type ShopOrder,
+  type ShopProduct,
+} from "../lib/shop";
 import PosePicker, { StepIndicator } from "../components/shop/PosePicker";
+import CouponBox from "../components/shop/CouponBox";
 import { Alert, Button, Card, Checkbox, EmptyState, IconButton, PageHeader, Spinner } from "../components/ui/kit";
 import { buttonClass, containerClass, cx, innerRowClass, inputClass, labelClass, pageClass, widthGrid } from "../lib/siteUi";
 
@@ -35,8 +43,11 @@ const Label = ({ children, required, htmlFor }: { children: string; required?: b
   </label>
 );
 
+const apiMessage = (err: unknown) => (err as { response?: { data?: { message?: string } } }).response?.data?.message;
+
 // /urunler/:slug/siparis — giriş zorunlu (ProtectedRoute). Sipariş oluşturulur, ardından
 // iyzico'nun kendi ödeme sayfasına yönlendirilir; dönüş /urun-siparisi/:id.
+// ?kupon=KOD ile gelinirse (kampanya linki) kod kendiliğinden denenir.
 const ShopCheckoutPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation();
@@ -52,6 +63,13 @@ const ShopCheckoutPage = () => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [apparatus, setApparatus] = useState<string | null>(null);
   const [poseNo, setPoseNo] = useState<number | null>(null);
+  // Kupon: fiyat ve indirim sunucuda hesaplanır; burada yalnızca gösterilir
+  const [searchParams] = useSearchParams();
+  const urlCoupon = (searchParams.get("kupon") ?? "").trim().toUpperCase().slice(0, 30);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const [couponChecking, setCouponChecking] = useState(false);
+  const urlCouponTried = useRef(false);
 
   const goStep = (next: 1 | 2 | 3) => {
     setStep(next);
@@ -85,6 +103,35 @@ const ShopCheckoutPage = () => {
   }, [slug]);
 
   const setShip = (key: keyof ShippingInput, value: string) => setShipping((prev) => ({ ...prev, [key]: value }));
+
+  const applyCoupon = async (code: string, qty = quantity) => {
+    if (!product) return;
+    setCouponChecking(true);
+    try {
+      setCoupon(await checkShopCoupon(product.slug, qty, code));
+      setCouponError("");
+    } catch (err) {
+      setCoupon(null);
+      setCouponError(apiMessage(err) || t("pages.shop.checkout.genericError"));
+    } finally {
+      setCouponChecking(false);
+    }
+  };
+
+  // Kampanya linkindeki kod: ürün yüklenince bir kez denenir
+  useEffect(() => {
+    if (!product || !urlCoupon || urlCouponTried.current) return;
+    urlCouponTried.current = true;
+    applyCoupon(urlCoupon);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product]);
+
+  // Adet değişince uygulanmış kupon yeniden hesaplanır (en az tutar / sabit indirim değişebilir)
+  const couponCode = coupon?.code;
+  useEffect(() => {
+    if (couponCode) applyCoupon(couponCode, quantity);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quantity]);
   const hasPoses = !!product?.poseOptions?.enabled && product.poseOptions.apparatuses.length > 0;
 
   const handleSubmit = async (e: FormEvent) => {
@@ -102,13 +149,13 @@ const ShopCheckoutPage = () => {
         quantity,
         personalization: values,
         shipping,
+        ...(coupon && { couponCode: coupon.code }),
         ...(hasPoses && { selection: { apparatus, poseNo } }),
       });
       // Yönlendirme başarılıysa sayfa değişir; submitting açık kalır (çift tıklama olmasın)
       await startShopCheckout(data.order.id);
     } catch (err) {
-      const message = (err as { response?: { data?: { message?: string } } }).response?.data?.message;
-      setError(message || t("pages.shop.checkout.genericError"));
+      setError(apiMessage(err) || t("pages.shop.checkout.genericError"));
       setSubmitting(false);
     }
   };
@@ -135,7 +182,10 @@ const ShopCheckoutPage = () => {
     );
   }
 
-  const total = (product.price ?? 0) * quantity;
+  const subtotal = Math.round((product.price ?? 0) * quantity * 100) / 100;
+  // Adet değişip yeni hesap gelene kadar eski indirim gösterilmez
+  const discount = coupon && Math.abs(coupon.subtotal - subtotal) < 0.01 ? coupon.discountAmount : 0;
+  const total = Math.round((subtotal - discount) * 100) / 100;
   const poseOptions = product.poseOptions;
   const selectedPose = poseOptions?.apparatuses.find((a) => a.slug === apparatus)?.poses.find((p) => p.no === poseNo);
   const currentStep = hasPoses ? step : 3;
@@ -293,7 +343,31 @@ const ShopCheckoutPage = () => {
               </div>
             </div>
 
+            <CouponBox
+              applied={coupon}
+              error={couponError}
+              checking={couponChecking}
+              initialCode={urlCoupon}
+              onApply={(code) => applyCoupon(code)}
+              onRemove={() => {
+                setCoupon(null);
+                setCouponError("");
+              }}
+            />
+
             <div className="border-t border-zinc-800 pt-4 space-y-2 text-sm">
+              {discount > 0 && coupon && (
+                <>
+                  <div className="flex justify-between text-zinc-400">
+                    <span>{t("pages.shop.checkout.coupon.subtotal")}</span>
+                    <span>{formatTL(subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between text-emerald-400">
+                    <span>{t("pages.shop.checkout.coupon.discount", { code: coupon.code })}</span>
+                    <span>−{formatTL(discount)}</span>
+                  </div>
+                </>
+              )}
               <div className="flex justify-between text-zinc-400">
                 <span>{t("pages.shop.checkout.shippingFee")}</span>
                 <span className="text-emerald-400">{t("pages.shop.free")}</span>

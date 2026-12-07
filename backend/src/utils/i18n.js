@@ -203,6 +203,21 @@ const MESSAGES = {
   "Lütfen alet ve poz seçin": { en: "Please choose an apparatus and a pose", ru: "Пожалуйста, выберите предмет и позу" },
   "Seçilen poz artık mevcut değil, lütfen başka bir poz seçin": { en: "The selected pose is no longer available, please choose another one", ru: "Выбранная поза больше недоступна, выберите другую" },
   "Bu ürün şu an satışta değil": { en: "This product is not on sale right now", ru: "Этот товар сейчас не продаётся" },
+  "Kupon kodu geçersiz": { en: "Invalid coupon code", ru: "Неверный код купона" },
+  "Bu kupon henüz geçerli değil": { en: "This coupon is not valid yet", ru: "Этот купон ещё не действует" },
+  "Bu kuponun süresi doldu": { en: "This coupon has expired", ru: "Срок действия купона истёк" },
+  "Bu kupon bu ürün için geçerli değil": { en: "This coupon is not valid for this product", ru: "Купон не действует для этого товара" },
+  "Bu kuponun kullanım hakkı doldu": { en: "This coupon has reached its usage limit", ru: "Лимит использования купона исчерпан" },
+  "Bu kuponu daha önce kullandınız": { en: "You have already used this coupon", ru: "Вы уже использовали этот купон" },
+  "Bu kupon bu siparişte indirim sağlamıyor": { en: "This coupon gives no discount on this order", ru: "Купон не даёт скидки на этот заказ" },
+  "Kupon artık geçerli değil, lütfen siparişi yeniden oluşturun": {
+    en: "The coupon is no longer valid, please place the order again",
+    ru: "Купон больше не действует, пожалуйста, оформите заказ заново",
+  },
+  "Çok fazla kupon denemesi, lütfen daha sonra tekrar deneyin": {
+    en: "Too many coupon attempts, please try again later",
+    ru: "Слишком много попыток ввода купона, попробуйте позже",
+  },
   "Ürün bulunamadı": { en: "Product not found", ru: "Товар не найден" },
   "Alıcı adı soyadı gerekli": { en: "Recipient's full name is required", ru: "Укажите имя и фамилию получателя" },
   "İl ve ilçe gerekli": { en: "Province and district are required", ru: "Укажите город и район" },
@@ -244,6 +259,10 @@ const MESSAGES = {
 
 // Değişken içeren mesajlar: [kalıp, (eşleşme) => { en, ru }]
 const PATTERNS = [
+  [
+    /^Bu kupon (₺[\d.,]+) ve üzeri siparişlerde geçerli$/,
+    ([, amount]) => ({ en: `This coupon is valid for orders of ${amount} or more`, ru: `Купон действует для заказов от ${amount}` }),
+  ],
   [
     /^En fazla (\d+) dosya seçilebilir$/,
     ([, n]) => ({ en: `You can select up to ${n} files`, ru: `Можно выбрать не более ${n} файлов` }),

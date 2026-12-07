@@ -440,6 +440,28 @@ model ShopProduct {
   @@map("shop_products")
 }
 
+// Ürün (mağaza) kupon kodları — panel: /admin/shop/coupons. Kullanım = ödenmiş siparişler (ShopOrder.couponId).
+model ShopCoupon {
+  id           String    @id @default(cuid())
+  code         String    @unique // Büyük harf, A-Z 0-9 -
+  note         String? // Yalnızca admin görür
+  discountType String // "percent" | "amount"
+  value        Float // % (1-90) ya da ₺
+  productIds   String[]  @default([]) // Boş = tüm ürünler
+  minTotal     Float? // En az sipariş tutarı (indirimden önce)
+  maxUses      Int? // Toplam kullanım limiti (ödenmiş sipariş sayısı)
+  perUserOnce  Boolean   @default(false)
+  startsAt     DateTime?
+  endsAt       DateTime?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  orders ShopOrder[]
+
+  @@map("shop_coupons")
+}
+
 model ShopOrder {
   id              String          @id @default(cuid())
   userId          String? // Hesap silinse de sipariş kaydı kalır (SetNull)
@@ -449,7 +471,11 @@ model ShopOrder {
   productSlug     String
   unitPrice       Float
   quantity        Int             @default(1)
-  totalPrice      Float
+  totalPrice      Float // Ödenecek tutar (kupon indirimi düşülmüş)
+  subtotal        Float? // Kuponlu siparişte indirimden önceki tutar
+  discountAmount  Float?
+  couponId        String?
+  couponCode      String? // Sipariş anındaki kod (kupon silinse de kalır)
   personalization Json // { alanKey: değer } — ileride fotoğraf anahtarları da buraya
   fieldLabels     Json? // Sipariş anındaki alan adları { alanKey: "Sporcu adı" }
   selection       Json? // Seçilen alet + poz: { apparatus, poseNo, poseLabel, poseImage } (sipariş anındaki kopya)
@@ -476,9 +502,11 @@ model ShopOrder {
 
   user    User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
   product ShopProduct? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  coupon  ShopCoupon?  @relation(fields: [couponId], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@index([status])
+  @@index([couponId])
   @@map("shop_orders")
 }
 

@@ -62,6 +62,10 @@ export interface ShopOrder {
   unitPrice: number;
   quantity: number;
   totalPrice: number;
+  /** Kuponlu siparişte indirimden önceki tutar, indirim ve kod */
+  subtotal: number | null;
+  discountAmount: number | null;
+  couponCode: string | null;
   personalization: Record<string, string>;
   fieldLabels: Record<string, string>;
   selection: ShopSelection | null;
@@ -116,6 +120,18 @@ export const SHOP_STATUS_CLASSES: Record<ShopStatus, string> = {
 };
 
 /** Ödeme başlatır ve iyzico'nun kendi sayfasına yönlendirir */
+/** Kupon kodu kontrolü (sipariş sayfasında "Uygula"). Hata mesajı sunucudan, sitenin dilinde gelir. */
+export interface AppliedCoupon {
+  code: string;
+  discountAmount: number;
+  subtotal: number;
+  total: number;
+}
+export const checkShopCoupon = async (productSlug: string, quantity: number, code: string) => {
+  const { data } = await api.post<AppliedCoupon>("/api/shop/coupons/check", { productSlug, quantity, code });
+  return data;
+};
+
 export const startShopCheckout = async (orderId: string) => {
   const { data } = await api.post<{ paymentPageUrl?: string }>(`/api/shop/orders/${orderId}/checkout`);
   if (!data.paymentPageUrl) throw new Error("paymentPageUrl yok");

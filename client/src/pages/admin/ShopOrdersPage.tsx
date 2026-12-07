@@ -36,6 +36,14 @@ const TABS: { key: string; label: string; statuses: ShopStatus[] }[] = [
 ];
 
 
+// Kuponlu siparişte tutarın altında: "Kupon KOD −₺X"
+const CouponNote = ({ o }: { o: ShopOrder }) =>
+  o.couponCode && o.discountAmount ? (
+    <p className="text-xs text-amber-400 whitespace-nowrap" title={`İndirimsiz tutar ${formatTL(o.subtotal ?? 0)}`}>
+      Kupon {o.couponCode} −{formatTL(o.discountAmount)}
+    </p>
+  ) : null;
+
 const selectionText = (o: ShopOrder) =>
   o.selection ? `${getApparatusLabel(o.selection.apparatus)} · Poz ${o.selection.poseNo}` : '';
 
@@ -212,6 +220,7 @@ const ShopOrdersPage = () => {
                     </div>
                     <div className="text-right shrink-0">
                       <p className="text-white font-semibold">{formatTL(o.totalPrice)}</p>
+                      <CouponNote o={o} />
                       <div className="mt-1.5">
                         <ShopStatusBadge status={o.status} />
                       </div>
@@ -261,7 +270,10 @@ const ShopOrdersPage = () => {
                       {o.selection && <div className="text-xs text-gray-400">{selectionText(o)}</div>}
                     </td>
                     <td className={`${tdClass} text-gray-300`}>{o.city}</td>
-                    <td className={`${tdClass} text-white font-medium whitespace-nowrap`}>{formatTL(o.totalPrice)}</td>
+                    <td className={`${tdClass} text-white font-medium whitespace-nowrap`}>
+                      {formatTL(o.totalPrice)}
+                      <CouponNote o={o} />
+                    </td>
                     <td className={tdClass}>
                       <ShopStatusBadge status={o.status} />
                     </td>
@@ -447,6 +459,7 @@ const OrderDetail = ({
             <p className="text-xs text-gray-400 mt-0.5">
               {order.id} · {formatTL(order.totalPrice)} · sipariş {formatDateTime(order.createdAt)} · ödeme {formatDateTime(order.paidAt)}
             </p>
+            <CouponNote o={order} />
           </div>
           <button onClick={onClose} className="text-gray-400 hover:text-white">
             <X className="w-5 h-5" />

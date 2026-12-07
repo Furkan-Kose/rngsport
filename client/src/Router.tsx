@@ -64,6 +64,7 @@ const AnalyticsPage = lazy(() => import("./pages/admin/AnalyticsPage"));
 const BlogEditorPage = lazy(() => import("./pages/admin/BlogEditorPage"));
 const LoyaltyPage = lazy(() => import("./pages/admin/LoyaltyPage"));
 const ShopProductsPage = lazy(() => import("./pages/admin/ShopProductsPage"));
+const ShopCouponsPage = lazy(() => import("./pages/admin/ShopCouponsPage"));
 const ShopOrdersPage = lazy(() => import("./pages/admin/ShopOrdersPage"));
 const FeedbackPage = lazy(() => import("./pages/admin/FeedbackPage"));
 const SettingsPage = lazy(() => import("./pages/admin/SettingsPage"));
@@ -238,6 +239,10 @@ export const router = createBrowserRouter([
       {
         path: "/admin/shop/products",
         element: <ShopProductsPage />,
+      },
+      {
+        path: "/admin/shop/coupons",
+        element: <ShopCouponsPage />,
       },
       {
         path: "/admin/shop/orders",
