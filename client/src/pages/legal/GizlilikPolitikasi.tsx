@@ -254,12 +254,12 @@ const GizlilikPolitikasi = () => {
                   <div>
                     <p className="text-zinc-400 text-sm mb-1">WhatsApp İletişim Hattı</p>
                     <a
-                      href="https://wa.me/905512217635"
+                      href="https://wa.me/905423406557"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-emerald-400 hover:text-emerald-300 transition-colors"
                     >
-                      +90 551 221 76 35
+                      +90 542 340 65 57
                     </a>
                   </div>
                   <div>

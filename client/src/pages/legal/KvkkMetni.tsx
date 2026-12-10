@@ -265,12 +265,12 @@ const KvkkMetni = () => {
                 <br />
                 Sorularınız için{" "}
                 <a
-                  href="https://wa.me/905512217635"
+                  href="https://wa.me/905423406557"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-emerald-400 hover:text-emerald-400 transition-colors"
                 >
-                  +90 (551) 221 76 35
+                  +90 (542) 340 65 57
                 </a>{" "}
                 numaralı WhatsApp iletişim hattından bize ulaşabilirsiniz.
               </p>

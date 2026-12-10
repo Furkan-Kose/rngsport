@@ -31,7 +31,7 @@ export interface LegalDoc {
 export type LegalKey = "privacy" | "kvkk" | "distanceSales" | "refund";
 
 // Hat yalnızca WhatsApp için kullanılıyor
-const PHONE = { value: "+90 551 221 76 35", href: "https://wa.me/905512217635" };
+const PHONE = { value: "+90 542 340 65 57", href: "https://wa.me/905423406557" };
 const EMAIL = { value: "hakankose5534@gmail.com", href: "mailto:hakankose5534@gmail.com" };
 const ADDRESS = "Başıbüyük Mah. Aydınlılar Sk. No: 39 Maltepe/İstanbul";
 const COMPANY = "Hakan Köse - Range Media";
@@ -199,7 +199,7 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
       ],
       footer: [
         "This text has been prepared under the Personal Data Protection Law No. 6698.",
-        "For questions, you can reach us via our WhatsApp contact line at +90 (551) 221 76 35.",
+        "For questions, you can reach us via our WhatsApp contact line at +90 (542) 340 65 57.",
       ],
     },
     distanceSales: {
@@ -524,7 +524,7 @@ export const LEGAL_DOCS: Record<"en" | "ru", Record<LegalKey, LegalDoc>> = {
       ],
       footer: [
         "Настоящий текст подготовлен в соответствии с Законом № 6698 о защите персональных данных.",
-        "По вопросам пишите нам в WhatsApp: +90 (551) 221 76 35.",
+        "По вопросам пишите нам в WhatsApp: +90 (542) 340 65 57.",
       ],
     },
     distanceSales: {
